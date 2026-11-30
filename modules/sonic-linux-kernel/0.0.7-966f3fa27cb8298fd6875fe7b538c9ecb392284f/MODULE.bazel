@@ -17,6 +17,6 @@ use_repo(sources, "kernel_debian", "kernel_debian_prepared", "kernel_dsc", "kern
 # Installation archives and source-built kbuild tools use the existing shared lock.
 bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
 bazel_dep(name = "rules_cc", version = "0.2.20")
-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
 apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
 use_repo(apt, "build_tools")

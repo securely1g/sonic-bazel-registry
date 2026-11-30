@@ -5,7 +5,7 @@
   "overlay": {
     ".bazelrc": "sha256-giQcpMuiKACh+oTqPtZpph+Y0sGJA4OV3dp03vN++eg=",
     "BUILD.bazel": "sha256-fL4xROa+62xK1XeLee44BwhF1XSI/J4nvKisNJI/4Eg=",
-    "MODULE.bazel": "sha256-KPJBYitz1aNNcqE8SHGBJZP0mqEUw/+ZYePxZyptVO8=",
+    "MODULE.bazel": "sha256-NJ+ScSMH8zGJYaO4IdLkzpXiNZcborQF/CCRYrCnKTA=",
     "patches-debian/bazel-install-outputs.patch": "sha256-zoS87NnJirzdXE1+ZeTMV8Zvl/uPZUx4YEqwZiAaRhE=",
     "patches-debian/bazel-relocatable-tools.patch": "sha256-1PKKHkSzdTLh+kR2Ul0P9XW8TnTwOjbnITP+bd1yhBQ=",
     "tools/bazel/BUILD.bazel": "sha256-AosKvhFoDT/9dSgUiz6XHdGWDPia61NrSiKgel++uRo=",
