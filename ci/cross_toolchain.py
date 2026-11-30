@@ -49,6 +49,7 @@ VERIFIED_SONIC_CROSS_VERSIONS = {
     "0.0.42-45b500f6e821df5ebe981abdbb82797ed3abd4fd",  # merged Infra #132
     "0.0.44-35726399908a3beb947174e9359f902077928289",  # merged Infra #134
     "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",  # merged Infra #136; cross CI and ARM64 libbpf verified
+    "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",  # same published cross compiler and platforms as 0.0.45
 }
 
 
@@ -288,7 +289,8 @@ def published_distribution(target: str, version: str | None) -> str | None:
     # Net-SNMP uses GCC 12 and its published Bookworm sysroot for the target ABI.
     if version in {"0.0.25-34de7330abc72229dfc8dab88dec71b89c52aa88",
                    "0.0.44-35726399908a3beb947174e9359f902077928289",
-                   "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de"} and target in {
+                   "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
+                   "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108"} and target in {
         "@sonic_build_infra//platforms:aarch64_bookworm",
         "@sonic-build-infra//platforms:aarch64_bookworm",
     }:
