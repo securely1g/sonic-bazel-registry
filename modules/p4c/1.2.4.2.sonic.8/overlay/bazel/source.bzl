@@ -12,7 +12,7 @@ def _impl(ctx):
     # Recover only dependency inputs from the retained bundle. Its modified
     # compiler tree and old build directory never enter this repository.
     ctx.download_and_extract(
-        url = "https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-p4c_1.2.4.2.orig.tar.gz",
+        url = "https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-p4c_1.2.4.2.orig.tar.gz",
         sha256 = "a41d616add63924a098edaab446809f543ffadfc2e40356f9b73986f324c668a",
         output = "build/_deps",
         stripPrefix = "build/_deps",
@@ -25,7 +25,7 @@ def _impl(ctx):
     # The selected Debian metadata replaces the older upstream packaging files.
     ctx.delete("debian")
     ctx.download_and_extract(
-        url = "https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-p4c_1.2.4.2-3.debian.tar.xz",
+        url = "https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-p4c_1.2.4.2-3.debian.tar.xz",
         sha256 = "2a39bf04c8d084724014b71cdeb3b91dbe7a32bf1bd6cd499e5e132aa3e4cb40",
         type = "tar.xz",
     )
