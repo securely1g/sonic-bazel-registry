@@ -5,7 +5,8 @@
   "patches": {
     "0001-bump-version.patch": "sha256-6uWiRW7aWIq0Ehgzz1RicTx307Ric6HxJU07TpjUsfI=",
     "0002-registry-cross-test-visibility.patch": "sha256-2+0NUZ9mcSHEHa+PIU3NVGG8uFBEgaA8LC9wDkg+GrY=",
-    "0003-use-official-wpa-manuals.patch": "sha256-3ee9p9kgwgI7XB66JrvgrD2sbRBjExBJY5NEa+X12Cs="
+    "0003-use-official-wpa-manuals.patch": "sha256-3ee9p9kgwgI7XB66JrvgrD2sbRBjExBJY5NEa+X12Cs=",
+    "0004-select-official-rules-go.patch": "sha256-RYBC6XiE9IoWAvGAWsaFAnbknswJO7RhtWeLKIkjT84="
   },
   "patch_strip": 1,
   "overlay": {
