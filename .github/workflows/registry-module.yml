@@ -80,7 +80,35 @@ permissions:
   contents: read
 
 jobs:
+  p4_sources:
+    name: Stage official P4 source archives
+    if: ${{ contains(fromJSON(inputs.runner), 'self-hosted') && contains(fromJSON('["p4lang-pi","p4lang-bmv2","p4c"]'), inputs.module) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Fetch and verify the selected archives
+        env:
+          MODULE: ${{ inputs.module }}
+          VERSION: ${{ inputs.version }}
+        run: python3 ci/p4_obs_sources.py "$MODULE" "$VERSION" "$RUNNER_TEMP/p4-sources"
+      - id: upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: p4-source-archives-${{ inputs.module }}-${{ inputs.version }}-${{ inputs.architecture }}
+          path: ${{ runner.temp }}/p4-sources/
+          if-no-files-found: ignore
+          retention-days: 1
+          compression-level: 0
+
   validate:
+    needs: p4_sources
+    if: ${{ !cancelled() && (needs.p4_sources.result == 'success' || needs.p4_sources.result == 'skipped') }}
     name: Validate module
     runs-on: ${{ fromJSON(inputs.runner) }}
     # Large P4 graphs and the cold SWSS cross-build can take over three hours.
@@ -137,6 +165,16 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Restore official P4 source archives
+        if: needs.p4_sources.outputs.artifact_id != ''
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.p4_sources.outputs.artifact_id }}
+          path: ${{ runner.temp }}/p4-sources
+          merge-multiple: true
+      - name: Verify P4 sources before the build
+        if: needs.p4_sources.outputs.artifact_id != ''
+        run: python3 ci/p4_obs_sources.py --verify-only "$CI_MODULE" "$CI_VERSION" "$RUNNER_TEMP/p4-sources"
       - name: Prepare APT repository tools
         run: |
           bash ci/prepare_repository_tools.sh
@@ -266,6 +304,7 @@ jobs:
           PY_PROBE
       - name: Build and test through the registry
         env:
+          P4_ARCHIVES_READY: ${{ needs.p4_sources.outputs.artifact_id != '' && 'true' || 'false' }}
           HTTP_AUDIT_READY: ${{ steps.http_audit_download.outcome }}
           DEBIAN_MIRROR_ROOT: ${{ steps.mirror_config.outputs.kind == 'roots' && secrets.DEBIAN_MIRROR_ROOT || '' }}
           DEBIAN_MIRROR_BASE_URL: ${{ steps.mirror_config.outputs.kind == 'dated' && secrets.DEBIAN_MIRROR_BASE_URL || '' }}
@@ -277,6 +316,9 @@ jobs:
           SECRET_ENV=()
           BAZEL_STARTUP_ARGS=(--bazel-startup-arg=--host_jvm_args=-Xmx2g)
           BAZEL_BUILD_ARGS=(--bazel-build-arg=--discard_analysis_cache)
+          if [[ "${P4_ARCHIVES_READY:-false}" == true ]]; then
+            BAZEL_BUILD_ARGS+=("--bazel-build-arg=--distdir=$RUNNER_TEMP/p4-sources")
+          fi
           if [[ -n "${CI_REMOTE_DOWNLOADER:-}" ]]; then
             BAZEL_BUILD_ARGS+=("--bazel-build-arg=--remote_cache=$CI_REMOTE_DOWNLOADER"
               "--bazel-build-arg=--experimental_remote_downloader=$CI_REMOTE_DOWNLOADER"
