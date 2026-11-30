@@ -3,7 +3,8 @@
   "versions": [
     "5.2.37.sonic.1",
     "5.2.37.sonic.2",
-    "5.2.37.sonic.3"
+    "5.2.37.sonic.3",
+    "5.2.37.sonic.4"
   ],
   "yanked_versions": {}
 }
