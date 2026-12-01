@@ -1,6 +1,6 @@
-## Dependency refresh for `5.34.3.sonic.2`
+# monit 5.34.3.sonic.3
 
-This candidate retains the `5.34.3.sonic.1` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
+This version uses the [src/monit packaging files](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/monit) from the merged SONiC buildimage revision. The packaging tree matches 5.34.3.sonic.2 at Git tree `8e7f36dd75b62a758a450c31d33314e13a806448`.
 
 # Monit 5.34.3 SONiC native module
 

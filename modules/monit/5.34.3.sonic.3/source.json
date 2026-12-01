@@ -1,11 +1,11 @@
 {
-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/monit",
+  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
+  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
+  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/monit",
   "archive_type": "tar.gz",
   "overlay": {
     "BUILD.bazel": "sha256-9S6+8vuTA9+y40BX7ibDb0UVidby7NgPR1QwYso4ozU=",
-    "MODULE.bazel": "sha256-YCg1Tx8ma7D/mo/MpwDesHGT3bGHR33Fp5oFe/vjyV4=",
+    "MODULE.bazel": "sha256-M4B7UtJ34ZZhahIpNk8UUIFH8dEaXrJpOgxRcdK3LeE=",
     "config.h.tpl": "sha256-qFCOki886X4mfR9p0jH/dMy0+2Cmo4NmFwGBiOw9SMw=",
     "debian.BUILD.bazel": "sha256-1a2JokjlzSuMfUGTRUe1pM6K5VC04S4W71m0+mDWPS8=",
     "installation_test.py": "sha256-o2H0lGytFDRnWvFu0vYu7XgqBb+3szKPaWGgItg23vY=",
