@@ -1,3 +1,9 @@
+# Packaging patches from SONiC in 3.7.0.sonic.11
+
+The module downloads `switch-to-debhelper.patch` and `update-changelog.patch`
+from [sonic-net/sonic-buildimage at 92b9d5b55f0d](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch).
+Their original SHA-256 digests and patch order are retained.
+
 ## Dependency refresh for `3.7.0.sonic.9`
 
 This candidate retains the `3.7.0.sonic.8` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.

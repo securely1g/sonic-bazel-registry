@@ -1,6 +1,6 @@
 module(
     name = "libnl3",
-    version = "3.7.0.sonic.10",
+    version = "3.7.0.sonic.11",
 )
 
 bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
@@ -10,9 +10,9 @@ bazel_dep(name = "bazel_lib", version = "3.1.1")
 bazel_dep(name = "rules_cc", version = "0.2.22")
 bazel_dep(name = "rules_shell", version = "0.6.1")
 bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
 bazel_dep(name = "platforms", version = "1.0.0")
-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
+bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
 
 gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
 use_repo(gcc, "gcc_toolchains")
@@ -74,13 +74,13 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
 http_file(
     name = "libnl3_debhelper_patch",
     sha256 = "85cbdee623c8fa254bcf0e418c8633279fc1f70f347bb495f7c7e0397b1e17bb",
-    urls = ["https://raw.githubusercontent.com/securely1g/sonic-buildimage/8ce951c42542d5e2478f6589ad0ea8bda882b972/src/libnl3/patch/switch-to-debhelper.patch"],
+    urls = ["https://raw.githubusercontent.com/sonic-net/sonic-buildimage/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch/switch-to-debhelper.patch"],
 )
 
 http_file(
     name = "libnl3_changelog_patch",
     sha256 = "bc16634349d581177cad37f285879cfa79e3ff5069742cb0f63a1a34b986307e",
-    urls = ["https://raw.githubusercontent.com/securely1g/sonic-buildimage/8ce951c42542d5e2478f6589ad0ea8bda882b972/src/libnl3/patch/update-changelog.patch"],
+    urls = ["https://raw.githubusercontent.com/sonic-net/sonic-buildimage/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch/update-changelog.patch"],
 )
 
 http_archive(
