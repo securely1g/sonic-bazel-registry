@@ -1,10 +1,10 @@
 {
-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/ifupdown2",
+  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
+  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
+  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/ifupdown2",
   "overlay": {
     "BUILD.bazel": "sha256-5SFXcK7ci+hfPQIrR4heXqEaIUrNRHilZSojuOQoCgI=",
-    "MODULE.bazel": "sha256-riIDvCZLilERLyQGx3kM0CpCDkZ7ZnvA7iSU28tR8VE=",
+    "MODULE.bazel": "sha256-H5Zrc7uZhjjJfX/9MKez8jMbVJx58kPDY/wpDDUk0lg=",
     "changelog.py": "sha256-bFRIXfA/BiRM+LfUv4tmaPnQ6ff3gw/zl4Tv/giDhVQ=",
     "package.bzl": "sha256-ukVhYznb3RUv97SgPVekJSIdYkBmpK1/kyCZHnCW3zU=",
     "rst_manpage.py": "sha256-snxz5TOoH52d9OJ6unHblZNRO8nxOjpgpPmSaEjGM2U=",

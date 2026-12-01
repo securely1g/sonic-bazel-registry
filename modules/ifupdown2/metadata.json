@@ -5,7 +5,8 @@
     "github:CumulusNetworks/ifupdown2"
   ],
   "versions": [
-    "3.0.0.sonic.2"
+    "3.0.0.sonic.2",
+    "3.0.0.sonic.3"
   ],
   "yanked_versions": {}
 }
