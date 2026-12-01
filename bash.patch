@@ -1,6 +1,6 @@
 Registry release comparison: bash 5.2.37.sonic.3 -> 5.2.37.sonic.4
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: 49197fd323c26becd4bf867b3ae1c779939c57cb
+Candidate: 1fe77902019d8b78f22408295c7e6b056fa153a9
 Start from the base with modules/bash/5.2.37.sonic.4 absent.
 cp -a modules/bash/5.2.37.sonic.3 modules/bash/5.2.37.sonic.4
 git apply --check bash.patch && git apply bash.patch
@@ -60,6 +60,35 @@ index d7e0a2af25a8554d37b31cdfe26d5d5c75b2a723..00bdd3d232765577c1ba082afa2d765f
  # Keep standalone builds on the same declared compiler as consumers.
  gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
  use_repo(gcc, "gcc_toolchains")
+diff --git a/modules/bash/5.2.37.sonic.4/overlay/installation_test.py b/modules/bash/5.2.37.sonic.4/overlay/installation_test.py
+index 9a413b5e43f1a51560b95908723007fd4a635991..45c4d3e558334787c247acff0cc3fc3e7a32fc0c 100644
+--- a/modules/bash/5.2.37.sonic.4/overlay/installation_test.py
++++ b/modules/bash/5.2.37.sonic.4/overlay/installation_test.py
+@@ -33,13 +33,19 @@ class InstallationTest(unittest.TestCase):
+             members = {member.name.removeprefix("./"): member for member in archive}
+             shell = Elf(archive.extractfile(members["usr/bin/bash"]).read())
+             self.assertEqual(shell.machine, MACHINE)
+-            # ARM's original long-double conversion uses GCC's quad runtime;
+-            # the fixed ARM libtinfo and glibc linker script require its loader.
+             needed = {"libc.so.6", "libtinfo.so.6"}
++            shell_needed = set(shell.needed)
+             if ARCHITECTURE == "arm64":
+-                needed |= {"libgcc_s.so.1", "ld-linux-aarch64.so.1"}
+-                self.assertIn("libgcc-s1", fields["Pre-Depends"])
+-            self.assertEqual(set(shell.needed), needed)
++                needed.add("ld-linux-aarch64.so.1")
++                # ARM toolchains can link long-double helpers statically or from libgcc_s.
++                shell_needed.discard("libgcc_s.so.1")
++            self.assertEqual(shell_needed, needed)
++            clear_console = Elf(archive.extractfile(members["usr/bin/clear_console"]).read())
++            pre_depends = {dep.split()[0] for dep in fields["Pre-Depends"].split(",")}
++            self.assertEqual(
++                "libgcc-s1" in pre_depends,
++                "libgcc_s.so.1" in shell.needed or "libgcc_s.so.1" in clear_console.needed,
++            )
+             self.assertTrue({"load_plugins", "free_plugins", "invoke_plugin_on_shell_execve"} <= shell.exports)
+             self.assertIsNone(shell.soname)
+             dynamic = shell.by_name[".dynamic"]
 diff --git a/modules/bash/5.2.37.sonic.4/presubmit.json b/modules/bash/5.2.37.sonic.4/presubmit.json
 index 012a9d769d85a2903920009c6b2a1691be0a91dd..f35c64775a57bfe629232848c7f29b7be584f6a9 100644
 --- a/modules/bash/5.2.37.sonic.4/presubmit.json
@@ -74,10 +103,10 @@ index 012a9d769d85a2903920009c6b2a1691be0a91dd..f35c64775a57bfe629232848c7f29b7b
      }
    ],
 diff --git a/modules/bash/5.2.37.sonic.4/source.json b/modules/bash/5.2.37.sonic.4/source.json
-index 124a64dff2a974e6c3fa8e39919350a22abe3fd1..9fa61136ec5ae9ce06718502973b580399714afe 100644
+index 124a64dff2a974e6c3fa8e39919350a22abe3fd1..c610c4e92bd7223a1402004df122c9f3f591ef26 100644
 --- a/modules/bash/5.2.37.sonic.4/source.json
 +++ b/modules/bash/5.2.37.sonic.4/source.json
-@@ -1,10 +1,10 @@
+@@ -1,14 +1,14 @@
  {
 -  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
 -  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
@@ -92,6 +121,11 @@ index 124a64dff2a974e6c3fa8e39919350a22abe3fd1..9fa61136ec5ae9ce06718502973b5803
      "cli_test.py": "sha256-vj20vOwL/gp1EL15QG9KbKSjkEkIORnFCn7m4ZlxnCI=",
      "config.h.tpl": "sha256-0N5EC0yt5/i/+pe5edxAl1SkPqzGu4i0s6Hm8bT4wWw=",
      "debian.BUILD.bazel": "sha256-C8j6bSyRMcrroGofj5BpijQSZuDgdpoKxMJNV1RL3TU=",
+-    "installation_test.py": "sha256-EacmD/yaL6drPZ94Jcghf5Alu2Fq/I7ibPS9ooLhuKs=",
++    "installation_test.py": "sha256-QG2gQV2MKnLDqbhNRwgVsGMVy8Bkg8BhRv7mjyx+EuU=",
+     "original_installation.json": "sha256-Kd21Frx87/UM3AT3QfNzcQS4G9JzoyUcCyHjGzQ5sKs=",
+     "plugin_test_runner.py": "sha256-D2u7MiV0e/Zn+/Ym8m2Otki3a7tMuF4Y7VVsoEMuDlE=",
+     "source.BUILD.bazel": "sha256-pktGNWgSujb+mPHyEJ0XweIUe2tyxxsniJo+xUox9rg=",
 diff --git a/modules/bash/metadata.json b/modules/bash/metadata.json
 index 262fc87a89c073031f9050ca3f8447e107af201b..5a3f7c7a65c8e59160430da6a54fb941e29f391b 100644
 --- a/modules/bash/metadata.json
