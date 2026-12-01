@@ -4,7 +4,7 @@
   "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/sedutil",
   "overlay": {
     "BUILD.bazel": "sha256-DU1tYXFGg4SqpqI2EB2C3izkZR1xsZpfC32QpZUAyqw=",
-    "MODULE.bazel": "sha256-B9VVueO0x7vbAokLC1Vk1LnOBYQENUjW0XFGNBxw6mw=",
+    "MODULE.bazel": "sha256-CjjGB3wvn9Ir4vNgNgKX80zyFc3JJXTOFHYhaZNFrkM=",
     "control": "sha256-0WDzp/tewKsDlR+dc+FOUwYi1MNQmB0GdOaozvy9WpQ=",
     "installation_test.py": "sha256-8XI2GyALJ3Mb1+CCFeOOJdpbCKSQlb7YbivachXpAhI="
   },
