@@ -1,0 +1,78 @@
+Registry release comparison: ifupdown2 3.0.0.sonic.2 -> 3.0.0.sonic.3
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: a6604499b39778c9498730ae99745718cc7bd378
+Start from the base with modules/ifupdown2/3.0.0.sonic.3 absent.
+cp -a modules/ifupdown2/3.0.0.sonic.2 modules/ifupdown2/3.0.0.sonic.3
+git apply --check ifupdown2.patch && git apply ifupdown2.patch
+
+diff --git a/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel b/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel
+index 6e4ad4d4d65a85861dbb48fe3228ea0464ac800d..ebb07845fd6e4b5db6c950e0fa63cd5c845552c4 100644
+--- a/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel
++++ b/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel
+@@ -1,4 +1,4 @@
+-module(name = "ifupdown2", version = "3.0.0.sonic.2")
++module(name = "ifupdown2", version = "3.0.0.sonic.3")
+ bazel_dep(name = "bazel_skylib", version = "1.8.2")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
+diff --git a/modules/ifupdown2/3.0.0.sonic.3/README.md b/modules/ifupdown2/3.0.0.sonic.3/README.md
+index f132027595236d3dbbd65134902b9b5ea9a3317b..1ad927024efa84e0d4bdd8ccd46fcc3e4fcf4a19 100644
+--- a/modules/ifupdown2/3.0.0.sonic.3/README.md
++++ b/modules/ifupdown2/3.0.0.sonic.3/README.md
+@@ -1,6 +1,6 @@
+-## Dependency refresh for `3.0.0.sonic.2`
++# ifupdown2 3.0.0.sonic.3
+ 
+-This candidate retains the `3.0.0.sonic.1` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
++This version uses the [src/ifupdown2 packaging files](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/ifupdown2) from the merged SONiC buildimage revision. The packaging tree matches 3.0.0.sonic.2 at Git tree `3bdddd4fecfd0973e4db28dc9735806aa68ccccb`.
+ 
+ # ifupdown2 3.0.0
+ 
+diff --git a/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel b/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel
+index d64aa1ed99d7eb52d495c1367dd81ed3f5b06e36..2386a5b295655e235f335abf1c45623ce36c0998 100644
+--- a/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel
++++ b/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel
+@@ -1,8 +1,8 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module ifupdown2 --version 3.0.0.sonic.2
++# Generator: python3 ci/registry_ci.py sync-module --module ifupdown2 --version 3.0.0.sonic.3
+ 
+-module(name = "ifupdown2", version = "3.0.0.sonic.2")
++module(name = "ifupdown2", version = "3.0.0.sonic.3")
+ bazel_dep(name = "bazel_skylib", version = "1.8.2")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
+diff --git a/modules/ifupdown2/3.0.0.sonic.3/source.json b/modules/ifupdown2/3.0.0.sonic.3/source.json
+index 0a0fda5db12a7aa4e7350a0493a3be4dfb4105d1..7bd7ba10ac7b5d214a3f960bbece66b35b5f6e61 100644
+--- a/modules/ifupdown2/3.0.0.sonic.3/source.json
++++ b/modules/ifupdown2/3.0.0.sonic.3/source.json
+@@ -1,10 +1,10 @@
+ {
+-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
+-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
+-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/ifupdown2",
++  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
++  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
++  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/ifupdown2",
+   "overlay": {
+     "BUILD.bazel": "sha256-5SFXcK7ci+hfPQIrR4heXqEaIUrNRHilZSojuOQoCgI=",
+-    "MODULE.bazel": "sha256-riIDvCZLilERLyQGx3kM0CpCDkZ7ZnvA7iSU28tR8VE=",
++    "MODULE.bazel": "sha256-fMpWlXqe79WX1j3X0mXwDqklrufZDhiVVWDU+7XisQk=",
+     "changelog.py": "sha256-bFRIXfA/BiRM+LfUv4tmaPnQ6ff3gw/zl4Tv/giDhVQ=",
+     "package.bzl": "sha256-ukVhYznb3RUv97SgPVekJSIdYkBmpK1/kyCZHnCW3zU=",
+     "rst_manpage.py": "sha256-snxz5TOoH52d9OJ6unHblZNRO8nxOjpgpPmSaEjGM2U=",
+diff --git a/modules/ifupdown2/metadata.json b/modules/ifupdown2/metadata.json
+index 651187b7aeeb93c83cdddde62a7ee5302bc7636d..76e0a483b28f53c2dc55853520ef65ed74f4d755 100644
+--- a/modules/ifupdown2/metadata.json
++++ b/modules/ifupdown2/metadata.json
+@@ -5,7 +5,8 @@
+     "github:CumulusNetworks/ifupdown2"
+   ],
+   "versions": [
+-    "3.0.0.sonic.2"
++    "3.0.0.sonic.2",
++    "3.0.0.sonic.3"
+   ],
+   "yanked_versions": {}
+ }

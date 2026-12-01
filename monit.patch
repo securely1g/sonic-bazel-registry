@@ -1,0 +1,83 @@
+Registry release comparison: monit 5.34.3.sonic.2 -> 5.34.3.sonic.3
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: efe39540b2a2fa1f0507392c2c12a404cfa62cea
+Start from the base with modules/monit/5.34.3.sonic.3 absent.
+cp -a modules/monit/5.34.3.sonic.2 modules/monit/5.34.3.sonic.3
+git apply --check monit.patch && git apply monit.patch
+
+diff --git a/modules/monit/5.34.3.sonic.3/MODULE.bazel b/modules/monit/5.34.3.sonic.3/MODULE.bazel
+index 2047d0cd717f4661eb88321d40f069f4eec126d2..671ab3276e88cd1025c40820ef8760178c615e7c 100644
+--- a/modules/monit/5.34.3.sonic.3/MODULE.bazel
++++ b/modules/monit/5.34.3.sonic.3/MODULE.bazel
+@@ -1,6 +1,6 @@
+ module(
+     name = "monit",
+-    version = "5.34.3.sonic.2",
++    version = "5.34.3.sonic.3",
+ )
+ 
+ bazel_dep(name = "bazel_skylib", version = "1.9.2")
+diff --git a/modules/monit/5.34.3.sonic.3/README.md b/modules/monit/5.34.3.sonic.3/README.md
+index 5eb844178fff0dc66f837dd252cb60dbc124e223..6e73181256375766c9910377bbc6dc3a646a9247 100644
+--- a/modules/monit/5.34.3.sonic.3/README.md
++++ b/modules/monit/5.34.3.sonic.3/README.md
+@@ -1,6 +1,6 @@
+-## Dependency refresh for `5.34.3.sonic.2`
++# monit 5.34.3.sonic.3
+ 
+-This candidate retains the `5.34.3.sonic.1` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
++This version uses the [src/monit packaging files](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/monit) from the merged SONiC buildimage revision. The packaging tree matches 5.34.3.sonic.2 at Git tree `8e7f36dd75b62a758a450c31d33314e13a806448`.
+ 
+ # Monit 5.34.3 SONiC native module
+ 
+diff --git a/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel b/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel
+index 393b8da2ca73ee76505c3dabd86bc52e0c3e7e02..7d1d291f7c2b9cf8573b5a3b16555b5fb9f2439d 100644
+--- a/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel
++++ b/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel
+@@ -1,10 +1,10 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module monit --version 5.34.3.sonic.2
++# Generator: python3 ci/registry_ci.py sync-module --module monit --version 5.34.3.sonic.3
+ 
+ module(
+     name = "monit",
+-    version = "5.34.3.sonic.2",
++    version = "5.34.3.sonic.3",
+ )
+ 
+ bazel_dep(name = "bazel_skylib", version = "1.9.2")
+diff --git a/modules/monit/5.34.3.sonic.3/source.json b/modules/monit/5.34.3.sonic.3/source.json
+index 7b3e867771240a20fb4b517cc17577d5358a0e12..3eca0a76aa17e99e4e579baa2cd222f0e61f6aee 100644
+--- a/modules/monit/5.34.3.sonic.3/source.json
++++ b/modules/monit/5.34.3.sonic.3/source.json
+@@ -1,11 +1,11 @@
+ {
+-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
+-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
+-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/monit",
++  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
++  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
++  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/monit",
+   "archive_type": "tar.gz",
+   "overlay": {
+     "BUILD.bazel": "sha256-9S6+8vuTA9+y40BX7ibDb0UVidby7NgPR1QwYso4ozU=",
+-    "MODULE.bazel": "sha256-YCg1Tx8ma7D/mo/MpwDesHGT3bGHR33Fp5oFe/vjyV4=",
++    "MODULE.bazel": "sha256-Wccz/YqJ6y/gE+hokqoGsUfb0cPBRp0vpVpNnLIhu7g=",
+     "config.h.tpl": "sha256-qFCOki886X4mfR9p0jH/dMy0+2Cmo4NmFwGBiOw9SMw=",
+     "debian.BUILD.bazel": "sha256-1a2JokjlzSuMfUGTRUe1pM6K5VC04S4W71m0+mDWPS8=",
+     "installation_test.py": "sha256-o2H0lGytFDRnWvFu0vYu7XgqBb+3szKPaWGgItg23vY=",
+diff --git a/modules/monit/metadata.json b/modules/monit/metadata.json
+index d9c6bb6854fdfa8666dddf4bada30531efbbf73f..0d4f5db319a4607b606579d831577c2d868687ed 100644
+--- a/modules/monit/metadata.json
++++ b/modules/monit/metadata.json
+@@ -1,7 +1,8 @@
+ {
+   "homepage": "https://mmonit.com/monit/",
+   "versions": [
+-    "5.34.3.sonic.2"
++    "5.34.3.sonic.2",
++    "5.34.3.sonic.3"
+   ],
+   "yanked_versions": {}
+ }

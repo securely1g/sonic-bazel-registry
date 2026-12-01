@@ -1,0 +1,119 @@
+Registry release comparison: libnl3 3.7.0.sonic.10 -> 3.7.0.sonic.11
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: 6feb9dbeb6ec1a2007f410c35be4eaf1accf7e57
+Start from the base with modules/libnl3/3.7.0.sonic.11 absent.
+cp -a modules/libnl3/3.7.0.sonic.10 modules/libnl3/3.7.0.sonic.11
+git apply --check libnl3.patch && git apply libnl3.patch
+
+diff --git a/modules/libnl3/3.7.0.sonic.11/MODULE.bazel b/modules/libnl3/3.7.0.sonic.11/MODULE.bazel
+index edd65c80d12f9948978ad7a0b78c1916d2dd178a..74d101ba0f7276cd4ceb05ce786dbf5954093a12 100644
+--- a/modules/libnl3/3.7.0.sonic.11/MODULE.bazel
++++ b/modules/libnl3/3.7.0.sonic.11/MODULE.bazel
+@@ -1,6 +1,6 @@
+ module(
+     name = "libnl3",
+-    version = "3.7.0.sonic.10",
++    version = "3.7.0.sonic.11",
+ )
+ 
+ bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
+@@ -74,13 +74,13 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
+ http_file(
+     name = "libnl3_debhelper_patch",
+     sha256 = "85cbdee623c8fa254bcf0e418c8633279fc1f70f347bb495f7c7e0397b1e17bb",
+-    urls = ["https://raw.githubusercontent.com/securely1g/sonic-buildimage/8ce951c42542d5e2478f6589ad0ea8bda882b972/src/libnl3/patch/switch-to-debhelper.patch"],
++    urls = ["https://raw.githubusercontent.com/sonic-net/sonic-buildimage/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch/switch-to-debhelper.patch"],
+ )
+ 
+ http_file(
+     name = "libnl3_changelog_patch",
+     sha256 = "bc16634349d581177cad37f285879cfa79e3ff5069742cb0f63a1a34b986307e",
+-    urls = ["https://raw.githubusercontent.com/securely1g/sonic-buildimage/8ce951c42542d5e2478f6589ad0ea8bda882b972/src/libnl3/patch/update-changelog.patch"],
++    urls = ["https://raw.githubusercontent.com/sonic-net/sonic-buildimage/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch/update-changelog.patch"],
+ )
+ 
+ http_archive(
+diff --git a/modules/libnl3/3.7.0.sonic.11/README.md b/modules/libnl3/3.7.0.sonic.11/README.md
+index 201e79b82733ca072681548ccd41d2d8f13d12cb..a0c351bd1efd49225b54610e80c078f7dcb9ba1a 100644
+--- a/modules/libnl3/3.7.0.sonic.11/README.md
++++ b/modules/libnl3/3.7.0.sonic.11/README.md
+@@ -1,3 +1,9 @@
++# Packaging patches from SONiC in 3.7.0.sonic.11
++
++The module downloads `switch-to-debhelper.patch` and `update-changelog.patch`
++from [sonic-net/sonic-buildimage at 92b9d5b55f0d](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch).
++Their original SHA-256 digests and patch order are retained.
++
+ ## Dependency refresh for `3.7.0.sonic.9`
+ 
+ This candidate retains the `3.7.0.sonic.8` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
+diff --git a/modules/libnl3/3.7.0.sonic.11/overlay/MODULE.bazel b/modules/libnl3/3.7.0.sonic.11/overlay/MODULE.bazel
+index 77c065c0c17cc341aa1dee85af057412ac86e5bf..935f97ced7e6c7e75c83698f781ef8f16ddb5c11 100644
+--- a/modules/libnl3/3.7.0.sonic.11/overlay/MODULE.bazel
++++ b/modules/libnl3/3.7.0.sonic.11/overlay/MODULE.bazel
+@@ -1,10 +1,10 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module libnl3 --version 3.7.0.sonic.10
++# Generator: python3 ci/registry_ci.py sync-module --module libnl3 --version 3.7.0.sonic.11
+ 
+ module(
+     name = "libnl3",
+-    version = "3.7.0.sonic.10",
++    version = "3.7.0.sonic.11",
+ )
+ 
+ bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
+@@ -78,13 +78,13 @@ http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_
+ http_file(
+     name = "libnl3_debhelper_patch",
+     sha256 = "85cbdee623c8fa254bcf0e418c8633279fc1f70f347bb495f7c7e0397b1e17bb",
+-    urls = ["https://raw.githubusercontent.com/securely1g/sonic-buildimage/8ce951c42542d5e2478f6589ad0ea8bda882b972/src/libnl3/patch/switch-to-debhelper.patch"],
++    urls = ["https://raw.githubusercontent.com/sonic-net/sonic-buildimage/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch/switch-to-debhelper.patch"],
+ )
+ 
+ http_file(
+     name = "libnl3_changelog_patch",
+     sha256 = "bc16634349d581177cad37f285879cfa79e3ff5069742cb0f63a1a34b986307e",
+-    urls = ["https://raw.githubusercontent.com/securely1g/sonic-buildimage/8ce951c42542d5e2478f6589ad0ea8bda882b972/src/libnl3/patch/update-changelog.patch"],
++    urls = ["https://raw.githubusercontent.com/sonic-net/sonic-buildimage/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/libnl3/patch/update-changelog.patch"],
+ )
+ 
+ http_archive(
+diff --git a/modules/libnl3/3.7.0.sonic.11/source.json b/modules/libnl3/3.7.0.sonic.11/source.json
+index 663dcd0a8e12cad970d798204aabb5249fc0cb96..98721064e357f5a460c784d8af1b192e55ed23ac 100644
+--- a/modules/libnl3/3.7.0.sonic.11/source.json
++++ b/modules/libnl3/3.7.0.sonic.11/source.json
+@@ -4,7 +4,7 @@
+   "integrity": "sha256-n+Q8y+7qcsZTvc+MkzMlgxNc2kanlQe/0KSDu1f2WTk=",
+   "overlay": {
+     "BUILD.bazel": "sha256-UuNbB+aqB3H054DJceNdAERPzWj9g9svWkBPw4q5z54=",
+-    "MODULE.bazel": "sha256-pkGupUoRJt/lgoLyV9G8x5HuzcLD05rOtsOnPMVZQF4=",
++    "MODULE.bazel": "sha256-5eEBbq5E3lbqtH325OJw2T5JXprF3U1oeDPYSghVbOA=",
+     "libnl3.BUILD": "sha256-wb93IBFQe3P5sXTJ+5BWLkEQwCKTojzIWXKWlvcsWzE=",
+     "libnl3_consumer_test.c": "sha256-l0dvXDhZLCjjQJpxQuJdTHpHLVFmpE+L9HJarF0P5T0=",
+     "libnl3_package_test.sh": "sha256-JHUy8W3YospRGQl/V0lYi6RWGLTLDEF+CZAr4/LP50o=",
+diff --git a/modules/libnl3/3.7.0.sonic.11/tests/consumer/MODULE.bazel b/modules/libnl3/3.7.0.sonic.11/tests/consumer/MODULE.bazel
+index b34f2d0d0c5ad1a1e4d83ab4292efc7f1b2b649c..0c1913f64f69a6210d7ff2ea1212fc26c506fd66 100644
+--- a/modules/libnl3/3.7.0.sonic.11/tests/consumer/MODULE.bazel
++++ b/modules/libnl3/3.7.0.sonic.11/tests/consumer/MODULE.bazel
+@@ -1,6 +1,6 @@
+ module(name = "libnl3_shared_runtime_consumer")
+ 
+-bazel_dep(name = "libnl3", version = "3.7.0.sonic.10")
++bazel_dep(name = "libnl3", version = "3.7.0.sonic.11")
+ bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
+ 
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+diff --git a/modules/libnl3/metadata.json b/modules/libnl3/metadata.json
+index 431a42e98fb825c68346c8698c47d0fd57f469e0..1da505e81155e9757d2b7b04e0dde02858d911b6 100644
+--- a/modules/libnl3/metadata.json
++++ b/modules/libnl3/metadata.json
+@@ -1,5 +1,6 @@
+ {
+   "versions": [
+-    "3.7.0.sonic.10"
++    "3.7.0.sonic.10",
++    "3.7.0.sonic.11"
+   ]
+ }

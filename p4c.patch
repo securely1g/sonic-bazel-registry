@@ -1,0 +1,109 @@
+Registry release comparison: p4c 1.2.4.2.sonic.7 -> 1.2.4.2.sonic.8
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: 6948f37f37e89ae3ea0bcaf3c5855f287623ffd5
+Start from the base with modules/p4c/1.2.4.2.sonic.8 absent.
+cp -a modules/p4c/1.2.4.2.sonic.7 modules/p4c/1.2.4.2.sonic.8
+git apply --check p4c.patch && git apply p4c.patch
+
+diff --git a/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel b/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel
+index 5b4d088be174feac56e8542ae33d269542bf6d7b..00af1b3d306110f74049be427e265a0717a16340 100644
+--- a/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel
++++ b/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel
+@@ -1,6 +1,6 @@
+ module(
+     name = "p4c",
+-    version = "1.2.4.2.sonic.7",
++    version = "1.2.4.2.sonic.8",
+ )
+ 
+ bazel_dep(name = "bazel_skylib", version = "1.8.2")
+diff --git a/modules/p4c/1.2.4.2.sonic.8/README.md b/modules/p4c/1.2.4.2.sonic.8/README.md
+index 45ca2fcfc06e291f38e28b74d16451a7be4e7101..ded8df1f3d7a200d4ff88ec1bea6405e00ef7718 100644
+--- a/modules/p4c/1.2.4.2.sonic.8/README.md
++++ b/modules/p4c/1.2.4.2.sonic.8/README.md
+@@ -1,5 +1,7 @@
+ # Native P4C 1.2.4.2 for SONiC
+ 
++The retained compiler inputs and Debian packaging sources come directly from the P4 project’s Debian 11 repository on the openSUSE Build Service. Bazel verifies the same SHA-256 digests used in 1.2.4.2.sonic.7.
++
+ Build the existing SONiC compiler selection with native Bazel C++ targets and declared Bison, Flex, IR and Protobuf generation. The upstream compiler commit, Debian recipe and five SONiC patches retain their original identities. Original Protobuf 21.12, P4Runtime, Inja and AMD64 Z3 inputs stay fixed.
+ 
+ The original backend configuration and installed programs remain: eight compiler programs on both architectures, plus the original installed p4testgen on AMD64. Published interfaces are `p4lang-p4c.runtime`, matching `p4lang-p4c.runtime.debug_symbols`, producer `p4lang-p4c.runtime_metadata`, the existing BMv2 build tool `p4c_bm2_ss` (aliased as `p4c_bmv2`), the graph build tool `p4c_graphs`, `//p4include` (`//:p4include`) and `//p4include:v1model.p4`, and `//bazel:p4_library.bzl` (`p4_library`, `p4_graphs`). Legacy package aliases remain available.
+diff --git a/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel b/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel
+index 6c53276733a898992f77e7393555b98d036af867..513fe43304d4cb84c6d5b4a7b313c79f14cdd182 100644
+--- a/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel
++++ b/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel
+@@ -1,10 +1,10 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module p4c --version 1.2.4.2.sonic.7
++# Generator: python3 ci/registry_ci.py sync-module --module p4c --version 1.2.4.2.sonic.8
+ 
+ module(
+     name = "p4c",
+-    version = "1.2.4.2.sonic.7",
++    version = "1.2.4.2.sonic.8",
+ )
+ 
+ bazel_dep(name = "bazel_skylib", version = "1.8.2")
+diff --git a/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl b/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl
+index 37adc11ecf0432afe396dad1a6288ea1921e9082..2a07f288412dad0e4a09dba8eeb8babce452616f 100644
+--- a/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl
++++ b/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl
+@@ -12,7 +12,7 @@ def _impl(ctx):
+     # Recover only dependency inputs from the retained bundle. Its modified
+     # compiler tree and old build directory never enter this repository.
+     ctx.download_and_extract(
+-        url = "https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-p4c_1.2.4.2.orig.tar.gz",
++        url = "https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-p4c_1.2.4.2.orig.tar.gz",
+         sha256 = "a41d616add63924a098edaab446809f543ffadfc2e40356f9b73986f324c668a",
+         output = "build/_deps",
+         stripPrefix = "build/_deps",
+@@ -25,7 +25,7 @@ def _impl(ctx):
+     # The selected Debian metadata replaces the older upstream packaging files.
+     ctx.delete("debian")
+     ctx.download_and_extract(
+-        url = "https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-p4c_1.2.4.2-3.debian.tar.xz",
++        url = "https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-p4c_1.2.4.2-3.debian.tar.xz",
+         sha256 = "2a39bf04c8d084724014b71cdeb3b91dbe7a32bf1bd6cd499e5e132aa3e4cb40",
+         type = "tar.xz",
+     )
+diff --git a/modules/p4c/1.2.4.2.sonic.8/source.json b/modules/p4c/1.2.4.2.sonic.8/source.json
+index efe0cb8a6974186bb3d4bae05896b56c86759ca1..7fc5f9968203a7c884edad24151c12c05e019f89 100644
+--- a/modules/p4c/1.2.4.2.sonic.8/source.json
++++ b/modules/p4c/1.2.4.2.sonic.8/source.json
+@@ -1,9 +1,9 @@
+ {
+-  "url": "https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-p4c_1.2.4.2-3.debian.tar.xz",
++  "url": "https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-p4c_1.2.4.2-3.debian.tar.xz",
+   "integrity": "sha256-Kjm/BMjQhHJAFLcc3rO5Hb56Mr8b1s1Jnl4TKqPky0A=",
+   "overlay": {
+     "BUILD.bazel": "sha256-eM64Tj7QWwZPLQ+BBmKsJrwngnBoJ3P8v7WH/vqDNrs=",
+-    "MODULE.bazel": "sha256-eU7JOM1qarWUF80LfIVSvaV76sbjw4Brpw806kgDei0=",
++    "MODULE.bazel": "sha256-uNuTJIvtcQdSl4i4y86afx/3VuLiqYw8WhZLSCxRdGQ=",
+     "bazel/0001-use-boost-1.83.patch": "sha256-S7mHEysJW4XvI+uW2xzQ7A/hz1iN1H+4+zvILwyOG3s=",
+     "bazel/0002-fix-build-for-boost-1.83.patch": "sha256-lIir3S1os2V47iAljZNqEOp0TSG18yiDsBmDDQu9obM=",
+     "bazel/0003-update-thrift-dependency.patch": "sha256-o1tKrVH4aQhq42whdit69M4IZNUpCRiEAlToyqsMmAQ=",
+@@ -16,7 +16,7 @@
+     "bazel/p4_library_test_defs.h": "sha256-IVGa886RxYneluruVreRRuyuKzJYYdaUvtC8ButCgIc=",
+     "bazel/p4c.BUILD.bazel": "sha256-debGuYU5RLV6bxBI4oLF5i5CHuus3+gYGqNnz01onKk=",
+     "bazel/package_test.py": "sha256-bG79rbjdDy0pHXzKidbOknh8dnFI3fr3Z9P5B6KwRHA=",
+-    "bazel/source.bzl": "sha256-PojqOkoEeEEIQE4isjy4Q6PVvPFh4whSYjjEyxtxadA=",
++    "bazel/source.bzl": "sha256-f5F0hgD2Um3FrGUo6XJeA1gYTCKM94K6+Mk2SvArpeQ=",
+     "bazel/tool.bzl": "sha256-V8unj/fogZ04BQYrZ2do7VCfbPU6wL2PzDv28BTXEQ0=",
+     "p4include/BUILD.bazel": "sha256-nsUvTlYnCAAjPQcnaVeOKhVFX2dlGwEMtMAWjKXokEs=",
+     "runtime_packages.md": "sha256-wkvEehs9scBPahHiX0S/SpyHu6v45GC+zGG8bCJesDw="
+diff --git a/modules/p4c/metadata.json b/modules/p4c/metadata.json
+index 08e541a39b5e122086d4acba547cbdba65b48171..4d8e9d170670543730310e00f1fcb91243ab958f 100644
+--- a/modules/p4c/metadata.json
++++ b/modules/p4c/metadata.json
+@@ -11,7 +11,8 @@
+     "github:p4lang/p4c"
+   ],
+   "versions": [
+-    "1.2.4.2.sonic.7"
++    "1.2.4.2.sonic.7",
++    "1.2.4.2.sonic.8"
+   ],
+   "yanked_versions": {}
+ }

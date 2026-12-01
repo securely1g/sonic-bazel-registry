@@ -1,0 +1,100 @@
+Registry release comparison: p4lang-pi 0.1.3.sonic.7 -> 0.1.3.sonic.8
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: e74b07e088d53b96009c02f5563336ee17c1cc53
+Start from the base with modules/p4lang-pi/0.1.3.sonic.8 absent.
+cp -a modules/p4lang-pi/0.1.3.sonic.7 modules/p4lang-pi/0.1.3.sonic.8
+git apply --check p4lang-pi.patch && git apply p4lang-pi.patch
+
+diff --git a/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel b/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel
+index 5a312011fca85c2357287285c51525a6c35626bf..b918da39b0e6a38c0250611f886bee5fdce6e549 100644
+--- a/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel
++++ b/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel
+@@ -1,4 +1,4 @@
+-module(name = "p4lang-pi", version = "0.1.3.sonic.7")
++module(name = "p4lang-pi", version = "0.1.3.sonic.8")
+ 
+ bazel_dep(name = "platforms", version = "1.1.0")
+ bazel_dep(name = "bazel_skylib", version = "1.9.0")
+@@ -20,7 +20,7 @@ use_repo(apt, "pi_deps")
+ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+ http_archive(
+     name = "pi_debian",
+-    urls = ["https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-pi_0.1.3-2.debian.tar.xz"],
++    urls = ["https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-pi_0.1.3-2.debian.tar.xz"],
+     sha256 = "ba9af65a28fd1bbad2b928b681d8b5ea10076611c0e2e0dee1ba855f1216723c",
+     patch_args = ["-p1"],
+     patches = [
+diff --git a/modules/p4lang-pi/0.1.3.sonic.8/README.md b/modules/p4lang-pi/0.1.3.sonic.8/README.md
+index 8a9ab7836ef74d291865f45e07b6aa67cf3826fb..1ea32c4b4162741255f35458b4f3bec24f5fe034 100644
+--- a/modules/p4lang-pi/0.1.3.sonic.8/README.md
++++ b/modules/p4lang-pi/0.1.3.sonic.8/README.md
+@@ -1,9 +1,7 @@
+-## Dependency refresh for `0.1.3.sonic.7`
+-
+-This candidate retains the `0.1.3.sonic.6` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
+-
+ # PI 0.1.3 native SONiC adaptation
+ 
++The original and Debian packaging sources come directly from the P4 project’s Debian 11 repository on the openSUSE Build Service. Bazel verifies the same SHA-256 digests used in 0.1.3.sonic.7.
++
+ This module builds the fixed `p4lang-pi 0.1.3-2` source archive with native
+ Bazel C/C++ rules and explicit protobuf/gRPC generation. The SONiC entry enables
+ proto, CLI and the C++ frontend. BMV2, internal RPC and sysrepo stay disabled.
+diff --git a/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel b/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel
+index 0d95e4f1afb1285403b9b2150a74b287a161374a..61730f7202298b7897652703db93869c89514a86 100644
+--- a/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel
++++ b/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel
+@@ -1,8 +1,8 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module p4lang-pi --version 0.1.3.sonic.7
++# Generator: python3 ci/registry_ci.py sync-module --module p4lang-pi --version 0.1.3.sonic.8
+ 
+-module(name = "p4lang-pi", version = "0.1.3.sonic.7")
++module(name = "p4lang-pi", version = "0.1.3.sonic.8")
+ 
+ bazel_dep(name = "platforms", version = "1.1.0")
+ bazel_dep(name = "bazel_skylib", version = "1.9.0")
+@@ -24,7 +24,7 @@ use_repo(apt, "pi_deps")
+ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+ http_archive(
+     name = "pi_debian",
+-    urls = ["https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-pi_0.1.3-2.debian.tar.xz"],
++    urls = ["https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-pi_0.1.3-2.debian.tar.xz"],
+     sha256 = "ba9af65a28fd1bbad2b928b681d8b5ea10076611c0e2e0dee1ba855f1216723c",
+     patch_args = ["-p1"],
+     patches = [
+diff --git a/modules/p4lang-pi/0.1.3.sonic.8/source.json b/modules/p4lang-pi/0.1.3.sonic.8/source.json
+index c5ee3aec72c53a01e1b24db0fcb8142ddf688895..5800ad3674a6358611b54a009ea829736d7e6f93 100644
+--- a/modules/p4lang-pi/0.1.3.sonic.8/source.json
++++ b/modules/p4lang-pi/0.1.3.sonic.8/source.json
+@@ -1,5 +1,5 @@
+ {
+-  "url": "https://github.com/securely1g/sonic-bazel-registry/releases/download/p4-source-inputs-20261021/p4lang-pi_0.1.3.orig.tar.gz",
++  "url": "https://downloadcontent.opensuse.org/repositories/home:/p4lang/Debian_11/p4lang-pi_0.1.3.orig.tar.gz",
+   "integrity": "sha256-m7K5fyyqdUi5zHmMNkO5cxXz2Pg3LTaJ3qXioi4YoJc=",
+   "archive_type": "tar.gz",
+   "patches": {
+@@ -11,7 +11,7 @@
+     ".bazelrc": "sha256-eWNvsdlx7rkWwPCx7OFAM1IWNUq+1/1tQCDCZj5Ap64=",
+     ".bazelversion": "sha256-vlEH0zbCxnyjNmGd+GJItoepKbYme0QCEAZsUVzqBjo=",
+     "BUILD.bazel": "sha256-QGJxvhg0uQffsHxHLQmH08ZPIP+gSQc7MSU0+Gtou28=",
+-    "MODULE.bazel": "sha256-j5T7T3PtXO6qvUC5QfuaVGG5O69RtUaFlwAqAeQzrY4=",
++    "MODULE.bazel": "sha256-SUpxHOqEHk4iO3j0e3qplA9syH8/9EymAQY+ylIBRog=",
+     "bazel/0002-use-boost-1.83.patch": "sha256-IQ5pU6p80HUUeCbX9Fdn2tPQQV8LX82p1HcxKMb9oFA=",
+     "bazel/0003-remove-protobuf-from-debian-dependency.patch": "sha256-tGtCqm7Yl26pdBMuq9MdUp4057SPIdE9Iw4DBiTZ2Eg=",
+     "bazel/0004-remove-init-file.patch": "sha256-t1+cneJf4rm4Y/eiyjFd658TfIbms48i2k4ZL965vnc=",
+diff --git a/modules/p4lang-pi/metadata.json b/modules/p4lang-pi/metadata.json
+index 05dae719265cd7eedeca9a0370c11f093b12d59a..cc6d43138de90ee369840a491111718de8861723 100644
+--- a/modules/p4lang-pi/metadata.json
++++ b/modules/p4lang-pi/metadata.json
+@@ -11,7 +11,8 @@
+     "github:p4lang/PI"
+   ],
+   "versions": [
+-    "0.1.3.sonic.7"
++    "0.1.3.sonic.7",
++    "0.1.3.sonic.8"
+   ],
+   "yanked_versions": {}
+ }

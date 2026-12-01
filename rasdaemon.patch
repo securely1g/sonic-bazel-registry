@@ -1,0 +1,63 @@
+Registry release comparison: rasdaemon 0.6.8.sonic.1 -> 0.6.8.sonic.2
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: 381ce267f13664d406e76806464e79b66a3f69f2
+Start from the base with modules/rasdaemon/0.6.8.sonic.2 absent.
+cp -a modules/rasdaemon/0.6.8.sonic.1 modules/rasdaemon/0.6.8.sonic.2
+git apply --check rasdaemon.patch && git apply rasdaemon.patch
+
+diff --git a/modules/rasdaemon/0.6.8.sonic.2/MODULE.bazel b/modules/rasdaemon/0.6.8.sonic.2/MODULE.bazel
+index 7e0d0bbecfae693aaa0b0cb7e4bef03bcf8a48f3..e651b52c07d336b542b538c66b3d4da41c755a3a 100644
+--- a/modules/rasdaemon/0.6.8.sonic.2/MODULE.bazel
++++ b/modules/rasdaemon/0.6.8.sonic.2/MODULE.bazel
+@@ -1,4 +1,4 @@
+-module(name = "rasdaemon", version = "0.6.8.sonic.1")
++module(name = "rasdaemon", version = "0.6.8.sonic.2")
+ bazel_dep(name = "rules_cc", version = "0.2.22")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "bazel_skylib", version = "1.8.2")
+diff --git a/modules/rasdaemon/0.6.8.sonic.2/overlay/MODULE.bazel b/modules/rasdaemon/0.6.8.sonic.2/overlay/MODULE.bazel
+index 2590550c66a12ae48702ccca5bfa0fdcc1fd789a..134ad5f371501891868768d6e9495c29fa2ed462 100644
+--- a/modules/rasdaemon/0.6.8.sonic.2/overlay/MODULE.bazel
++++ b/modules/rasdaemon/0.6.8.sonic.2/overlay/MODULE.bazel
+@@ -1,8 +1,8 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module rasdaemon --version 0.6.8.sonic.1
++# Generator: python3 ci/registry_ci.py sync-module --module rasdaemon --version 0.6.8.sonic.2
+ 
+-module(name = "rasdaemon", version = "0.6.8.sonic.1")
++module(name = "rasdaemon", version = "0.6.8.sonic.2")
+ bazel_dep(name = "rules_cc", version = "0.2.22")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "bazel_skylib", version = "1.8.2")
+diff --git a/modules/rasdaemon/0.6.8.sonic.2/source.json b/modules/rasdaemon/0.6.8.sonic.2/source.json
+index f2dd48f1eff95cd7181caa740c85bdf68fcad46e..366de428b11a6bc5bda1022d1505f100d313954e 100644
+--- a/modules/rasdaemon/0.6.8.sonic.2/source.json
++++ b/modules/rasdaemon/0.6.8.sonic.2/source.json
+@@ -1,10 +1,10 @@
+ {
+-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
+-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
+-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/rasdaemon",
++  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
++  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
++  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/rasdaemon",
+   "overlay": {
+     "BUILD.bazel": "sha256-T73NCQlxhVt+I57Oh0AQTSLUELIv8IpklHvbmRm/lek=",
+-    "MODULE.bazel": "sha256-QF8PCMk8N7XpurVCkwTNNwQdhsSxqG7xtDjTxYwb+cA=",
++    "MODULE.bazel": "sha256-9K5hvx5Mc3Lktqy7VkLLZEAy78pe6VRzsbk7BkRrkLY=",
+     "config.h": "sha256-i/kAmLiNpRi6rtnEKIKjZPrLauic+QZB3xUkKgRkKPk=",
+     "source.BUILD.bazel": "sha256-6Lq0e3F2kZDRwudAbiEunD1GlpSqUXM5by5+O4yj0DQ=",
+     "bazel/installation_test.py": "sha256-Lehi9oni7tK1PCVtbA+Cfd6u6+Sik23yV8PVh9CwBIU="
+diff --git a/modules/rasdaemon/metadata.json b/modules/rasdaemon/metadata.json
+index 5d46dba3ee84b51e666fd7137501b1183e40f2f2..f6fbd62c019018c389aefa356a9ae33ebad6cd93 100644
+--- a/modules/rasdaemon/metadata.json
++++ b/modules/rasdaemon/metadata.json
+@@ -1,5 +1,6 @@
+ {
+   "versions": [
+-    "0.6.8.sonic.1"
++    "0.6.8.sonic.1",
++    "0.6.8.sonic.2"
+   ]
+ }

@@ -1,0 +1,146 @@
+Registry release comparison: rules_distroless 0.9.4.sonic.26 -> 0.9.4.sonic.27
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: 6b515fedf92f085b264fb3bd5c4a80fac4e30c13
+Start from the base with modules/rules_distroless/0.9.4.sonic.27 absent.
+cp -a modules/rules_distroless/0.9.4.sonic.26 modules/rules_distroless/0.9.4.sonic.27
+git apply --check rules_distroless.patch && git apply rules_distroless.patch
+
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/MODULE.bazel b/modules/rules_distroless/0.9.4.sonic.27/MODULE.bazel
+index 21b2da48aebb065a3938d242965671db371a3caa..3d81eb19c84501f863faa9b95284b5005a7df6d7 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/MODULE.bazel
++++ b/modules/rules_distroless/0.9.4.sonic.27/MODULE.bazel
+@@ -1,6 +1,6 @@
+ module(
+     name = "rules_distroless",
+-    version = "0.9.4.sonic.26",
++    version = "0.9.4.sonic.27",
+     compatibility_level = 1,
+ )
+ 
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/PATCHES.md b/modules/rules_distroless/0.9.4.sonic.27/PATCHES.md
+index a02d5f5a6b4a5df72eb550c1df4c5a8984a69949..529526ac1f8d178b4601e353f3e832ebc2d0472b 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/PATCHES.md
++++ b/modules/rules_distroless/0.9.4.sonic.27/PATCHES.md
+@@ -1,3 +1,11 @@
++# Native APT tool lock from SONiC in 0.9.4.sonic.27
++
++Patch `0065-fetch-native-tools-lock-from-sonic-net.patch` changes the URL for
++the `file` and `readelf` bootstrap lock used by the native package catalog.
++Both repository rules now read the [official lock](https://github.com/sonic-net/sonic-build-infra/blob/08e0956f80574b27a9b68e72fe855cc0089058e5/apt/apt.lock.json)
++from the same commit. The SHA-256 remains
++`10c93aded0d9123c052a8e02c40264e8138da881122136affdf4db0d6647ad31`.
++
+ # Cross-package header directory aliases in 0.9.4.sonic.26
+ 
+ This candidate retains the complete published .25 source and patch stack.
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/README.md b/modules/rules_distroless/0.9.4.sonic.27/README.md
+index c9aeae37a290dfc77e2a1ab749a06f055299bfd9..b590a8cf49ed5f7be6fa1095b9f77da795b79c60 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/README.md
++++ b/modules/rules_distroless/0.9.4.sonic.27/README.md
+@@ -1,3 +1,11 @@
++# Native APT tool lock from SONiC in 0.9.4.sonic.27
++
++Patch `0065-fetch-native-tools-lock-from-sonic-net.patch` changes the URL for
++the `file` and `readelf` bootstrap lock used by the native package catalog.
++Both repository rules now read the [official lock](https://github.com/sonic-net/sonic-build-infra/blob/08e0956f80574b27a9b68e72fe855cc0089058e5/apt/apt.lock.json)
++from the same commit. The SHA-256 remains
++`10c93aded0d9123c052a8e02c40264e8138da881122136affdf4db0d6647ad31`.
++
+ # Cross-package header directory aliases in 0.9.4.sonic.26
+ 
+ This candidate retains the complete published .25 source and patch stack.
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/patches/0065-fetch-native-tools-lock-from-sonic-net.patch b/modules/rules_distroless/0.9.4.sonic.27/patches/0065-fetch-native-tools-lock-from-sonic-net.patch
+new file mode 100644
+index 0000000000000000000000000000000000000000..bbc2c19f655429d8c800fd65f9e930f96620a1b8
+--- /dev/null
++++ b/modules/rules_distroless/0.9.4.sonic.27/patches/0065-fetch-native-tools-lock-from-sonic-net.patch
+@@ -0,0 +1,24 @@
++From: securely1g <securely1g@gmail.com>
++Subject: [PATCH] Fetch the native APT inspection tool lock from sonic-net
++
++Registry patch 0041 introduced the tool lock from sonic-build-infra. Its
++commit is available on sonic-net master. Use the official raw URL and
++retain the checksum so both native tool download paths get identical
++package selections and reject changed bytes.
++
++diff --git a/MODULE.bazel b/MODULE.bazel
++--- a/MODULE.bazel
+++++ b/MODULE.bazel
++@@ -2,3 +2,3 @@
++     name = "rules_distroless",
++-    version = "0.9.4.sonic.26",
+++    version = "0.9.4.sonic.27",
++     compatibility_level = 1,
++diff --git a/apt/private/native_tools.bzl b/apt/private/native_tools.bzl
++--- a/apt/private/native_tools.bzl
+++++ b/apt/private/native_tools.bzl
++@@ -6,3 +6,3 @@
++ # generated APT repositories would require these tools to fetch themselves.
++-_LOCK_URL = "https://raw.githubusercontent.com/securely1g/sonic-build-infra/08e0956f80574b27a9b68e72fe855cc0089058e5/apt/apt.lock.json"
+++_LOCK_URL = "https://raw.githubusercontent.com/sonic-net/sonic-build-infra/08e0956f80574b27a9b68e72fe855cc0089058e5/apt/apt.lock.json"
++ _LOCK_SHA256 = "10c93aded0d9123c052a8e02c40264e8138da881122136affdf4db0d6647ad31"
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/source.json b/modules/rules_distroless/0.9.4.sonic.27/source.json
+index 6c57e063475812edcaa3206f9ad92a7c38dcef23..b71595b23b4b6012d8d3c9659454947fbbabf907 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/source.json
++++ b/modules/rules_distroless/0.9.4.sonic.27/source.json
+@@ -67,7 +67,8 @@
+         "0061-module-version-25.patch": "sha256-8xPkXq8HAgIs1Ag1Skk+4fscXwWhyg0mU2kOHVW2mgY=",
+         "0062-share-debian-archives-and-pkgconfig-work.patch": "sha256-jBvE4F96C/i9hVyW211L259q2KgWCyaKdBEJjyfPFrA=",
+         "0063-expand-foreign-header-directories.patch": "sha256-2gwU+KdK70LFKfvV6gSPOlTP0MPH+o539MmhQFaRGv0=",
+-        "0064-module-version-26.patch": "sha256-+sArJgU5gK5lhkNSD/j+6OFPUkqZXFl9V+luqtcDJ0g="
++        "0064-module-version-26.patch": "sha256-+sArJgU5gK5lhkNSD/j+6OFPUkqZXFl9V+luqtcDJ0g=",
++        "0065-fetch-native-tools-lock-from-sonic-net.patch": "sha256-LVeIqzsDwKVHUzUke0Pkgy1MEeH1JHWI7SlpcwVNLMk="
+     },
+     "patch_strip": 1,
+     "overlay": {
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/tests/integration/MODULE.bazel b/modules/rules_distroless/0.9.4.sonic.27/tests/integration/MODULE.bazel
+index 7ef786621a60cc9365bce9c2f6d5e39148b65972..41dd8c098ba12e519ea483bdb742bb04a793f64d 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/tests/integration/MODULE.bazel
++++ b/modules/rules_distroless/0.9.4.sonic.27/tests/integration/MODULE.bazel
+@@ -2,7 +2,7 @@
+ 
+ module(name = "locked_import_integration")
+ 
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
+ # Exercise the version selected by the gNMI consumer on Bazel 8.
+ bazel_dep(name = "rules_cc", version = "0.2.22")
+ bazel_dep(name = "bazel_skylib", version = "1.9.2")
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/tests/library_contract_test.py b/modules/rules_distroless/0.9.4.sonic.27/tests/library_contract_test.py
+index c67c78a20d1163a0e6224044b1d44149d989f792..fcc1e890556487a784a5dc028098432cecf0dc59 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/tests/library_contract_test.py
++++ b/modules/rules_distroless/0.9.4.sonic.27/tests/library_contract_test.py
+@@ -432,7 +432,7 @@ def _impl(ctx):
+ link_context=rule(implementation=_impl,attrs={"dep":attr.label(providers=[CcInfo])})
+ ''')
+     (root / 'MODULE.bazel').write_text(f'''module(name="library_contracts")
+-bazel_dep(name="rules_distroless",version="0.9.4.sonic.26")
++bazel_dep(name="rules_distroless",version="0.9.4.sonic.27")
+ bazel_dep(name="rules_cc",version="0.2.20")
+ bazel_dep(name="fixture_adapter",version="1")
+ local_path_override(module_name="fixture_adapter",path="{adapter}")
+diff --git a/modules/rules_distroless/0.9.4.sonic.27/tests/shared_linker_script_test.py b/modules/rules_distroless/0.9.4.sonic.27/tests/shared_linker_script_test.py
+index 21413d0e19cf4404754c56eb501bf80d35d45fbe..4f0984988d279e22283b1c395503496410af4e32 100644
+--- a/modules/rules_distroless/0.9.4.sonic.27/tests/shared_linker_script_test.py
++++ b/modules/rules_distroless/0.9.4.sonic.27/tests/shared_linker_script_test.py
+@@ -51,7 +51,7 @@ def main():
+             "dependency_sets": {"locked": {"sets": {architecture: {f"/fixture/libfixture-dev:{architecture}": "1"}}}}}
+     (root / "apt.lock.json").write_text(json.dumps(lock))
+     (root / "MODULE.bazel").write_text('''module(name="shared_linker_script_contract")
+-bazel_dep(name="rules_distroless",version="0.9.4.sonic.26")
++bazel_dep(name="rules_distroless",version="0.9.4.sonic.27")
+ bazel_dep(name="rules_cc",version="0.2.20")
+ apt=use_extension("@rules_distroless//apt:extensions.bzl","apt")
+ apt.import_lock(lock="//:apt.lock.json",libraries=True)
+diff --git a/modules/rules_distroless/metadata.json b/modules/rules_distroless/metadata.json
+index e32b583b4a46684a0aee671f5eca7982150bf27d..e0f3514a9617d7e393f4755059642462703d1cc5 100644
+--- a/modules/rules_distroless/metadata.json
++++ b/modules/rules_distroless/metadata.json
+@@ -1,5 +1,6 @@
+ {
+   "versions": [
+-    "0.9.4.sonic.26"
++    "0.9.4.sonic.26",
++    "0.9.4.sonic.27"
+   ]
+ }

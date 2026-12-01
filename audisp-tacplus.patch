@@ -1,0 +1,96 @@
+Registry release comparison: audisp-tacplus 1.0.2.sonic.2 -> 1.0.2.sonic.3
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: f505935ae5a72d80e5cd46944402199f7bccfdf1
+Start from the base with modules/audisp-tacplus/1.0.2.sonic.3 absent.
+cp -a modules/audisp-tacplus/1.0.2.sonic.2 modules/audisp-tacplus/1.0.2.sonic.3
+git apply --check audisp-tacplus.patch && git apply audisp-tacplus.patch
+
+diff --git a/modules/audisp-tacplus/1.0.2.sonic.3/MODULE.bazel b/modules/audisp-tacplus/1.0.2.sonic.3/MODULE.bazel
+index bf729d63063bf624e320fc8f0b6b981c0809cc09..d9c16ce6451548d1db48602bd5a6212520a7f69a 100644
+--- a/modules/audisp-tacplus/1.0.2.sonic.3/MODULE.bazel
++++ b/modules/audisp-tacplus/1.0.2.sonic.3/MODULE.bazel
+@@ -1,4 +1,4 @@
+-module(name="audisp-tacplus",version="1.0.2.sonic.2")
++module(name="audisp-tacplus",version="1.0.2.sonic.3")
+ bazel_dep(name="bazel_skylib",version="1.9.2")
+ bazel_dep(name="rules_cc",version="0.2.20")
+ bazel_dep(name="rules_python",version="1.9.0.sonic.2")
+@@ -6,7 +6,7 @@ bazel_dep(name="platforms",version="1.0.0")
+ bazel_dep(name="tar.bzl",version="0.10.5.sonic.2")
+ bazel_dep(name="rules_distroless",version="0.9.4.sonic.26")
+ bazel_dep(name="sonic-build-infra",version="0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",repo_name="sonic_build_infra")
+-bazel_dep(name="pam-tacplus",version="1.4.1.sonic.2")
++bazel_dep(name="pam-tacplus",version="1.4.1.sonic.3")
+ apt=use_extension("@rules_distroless//apt:extensions.bzl","apt")
+ apt.import_lock(lock="@sonic_build_infra//apt:apt.lock.json")
+ use_repo(apt,"tacacs_build_debian")
+diff --git a/modules/audisp-tacplus/1.0.2.sonic.3/README.md b/modules/audisp-tacplus/1.0.2.sonic.3/README.md
+index 5d0d7d8c5db06417868c03b15d1ab311d0befaa3..855137b8f9f1d5f633093f9cd632dff22d574df7 100644
+--- a/modules/audisp-tacplus/1.0.2.sonic.3/README.md
++++ b/modules/audisp-tacplus/1.0.2.sonic.3/README.md
+@@ -1,4 +1,5 @@
+-## Dependency refresh for `1.0.2.sonic.2`
++# audisp-tacplus 1.0.2.sonic.3
+ 
+-This candidate retains the `1.0.2.sonic.1` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
++This version uses the [src/tacacs/audisp packaging files](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/tacacs/audisp) from the merged SONiC buildimage revision. The packaging tree matches 1.0.2.sonic.2 at Git tree `892624aeae64a8fc4313148a49cc2f2445ca646a`.
+ 
++The module selects the upstream `pam-tacplus@1.4.1.sonic.3` release for the TACACS+ library.
+diff --git a/modules/audisp-tacplus/1.0.2.sonic.3/overlay/MODULE.bazel b/modules/audisp-tacplus/1.0.2.sonic.3/overlay/MODULE.bazel
+index e9ea1ff73af011fef93c97681154dac0a8345e29..5c95ce93f058ddf0457b6718fe5e2798dfa15c8c 100644
+--- a/modules/audisp-tacplus/1.0.2.sonic.3/overlay/MODULE.bazel
++++ b/modules/audisp-tacplus/1.0.2.sonic.3/overlay/MODULE.bazel
+@@ -1,8 +1,8 @@
+ # AUTO-GENERATED. DO NOT EDIT MANUALLY.
+ # Source: ../MODULE.bazel
+-# Generator: python3 ci/registry_ci.py sync-module --module audisp-tacplus --version 1.0.2.sonic.2
++# Generator: python3 ci/registry_ci.py sync-module --module audisp-tacplus --version 1.0.2.sonic.3
+ 
+-module(name="audisp-tacplus",version="1.0.2.sonic.2")
++module(name="audisp-tacplus",version="1.0.2.sonic.3")
+ bazel_dep(name="bazel_skylib",version="1.9.2")
+ bazel_dep(name="rules_cc",version="0.2.20")
+ bazel_dep(name="rules_python",version="1.9.0.sonic.2")
+@@ -10,7 +10,7 @@ bazel_dep(name="platforms",version="1.0.0")
+ bazel_dep(name="tar.bzl",version="0.10.5.sonic.2")
+ bazel_dep(name="rules_distroless",version="0.9.4.sonic.26")
+ bazel_dep(name="sonic-build-infra",version="0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",repo_name="sonic_build_infra")
+-bazel_dep(name="pam-tacplus",version="1.4.1.sonic.2")
++bazel_dep(name="pam-tacplus",version="1.4.1.sonic.3")
+ apt=use_extension("@rules_distroless//apt:extensions.bzl","apt")
+ apt.import_lock(lock="@sonic_build_infra//apt:apt.lock.json")
+ use_repo(apt,"tacacs_build_debian")
+diff --git a/modules/audisp-tacplus/1.0.2.sonic.3/source.json b/modules/audisp-tacplus/1.0.2.sonic.3/source.json
+index b9919672f505ffa40159866e7ace5805ed15fce0..7b62f0624281e4fc001b1d332c6989e85698ec8c 100644
+--- a/modules/audisp-tacplus/1.0.2.sonic.3/source.json
++++ b/modules/audisp-tacplus/1.0.2.sonic.3/source.json
+@@ -1,11 +1,11 @@
+ {
+-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
+-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
+-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/tacacs/audisp",
++  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
++  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
++  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/tacacs/audisp",
+   "archive_type": "tar.gz",
+   "overlay": {
+     "BUILD.bazel": "sha256-WzRiTn7MpJMKZQtSyXmj/goyMzYVV15FoLj6YnKl1II=",
+-    "MODULE.bazel": "sha256-a1A300VaL6DEdkLhDOoTNPZrkmqQ0XSV6oKuzRw7Qkc=",
++    "MODULE.bazel": "sha256-2DvhJOoFO9MYC3vVX18swRd90Clq+UOdOqdL9SyAIqg=",
+     "config.h.tpl": "sha256-fuajcZ9Cje/uFD07d9cp3I5QqQT77BLRpxdOkjMxWW0=",
+     "installation_test.py": "sha256-tG5RcDSqmwdYoNIdFE4ibPP85O2vvdjB2RrJyfJlBcc=",
+     "source.BUILD.bazel": "sha256-s9qxCPb4Tnjni5LT1ReIjFnBLWx47EZCpBfnesywIaQ=",
+diff --git a/modules/audisp-tacplus/metadata.json b/modules/audisp-tacplus/metadata.json
+index 76713fce4081dca247d0caa3c5011e4fb088d27a..80048919c342d98d725a63c735fe5b5f655b3576 100644
+--- a/modules/audisp-tacplus/metadata.json
++++ b/modules/audisp-tacplus/metadata.json
+@@ -1,7 +1,8 @@
+ {
+   "homepage": "https://github.com/sonic-net/sonic-buildimage/tree/master/src/tacacs/audisp",
+   "versions": [
+-    "1.0.2.sonic.2"
++    "1.0.2.sonic.2",
++    "1.0.2.sonic.3"
+   ],
+   "yanked_versions": {}
+ }

@@ -1,0 +1,220 @@
+Registry release comparison: sonic-linux-kernel 0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f -> 0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f
+Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
+Candidate: 1e352a5c554ee05e94bf1f729570fb492050d10f
+Start from the base with modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f absent.
+cp -a modules/sonic-linux-kernel/0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f
+git apply --check sonic-linux-kernel.patch && git apply sonic-linux-kernel.patch
+
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/MODULE.bazel b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/MODULE.bazel
+index 40c6f18deef5a9acda0d3bc1b6b86ef12e75d7eb..f103b4ea395cee887abf47664e237e964545da48 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/MODULE.bazel
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/MODULE.bazel
+@@ -1,12 +1,12 @@
+ module(
+     name = "sonic-linux-kernel",
+-    version = "0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f",
++    version = "0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f",
+ )
+ 
+ bazel_dep(name = "platforms", version = "1.1.0")
+ bazel_dep(name = "patchelf", version = "0.18.0.bcr.1")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+ python.toolchain(python_version = "3.13")
+@@ -17,6 +17,6 @@ use_repo(sources, "kernel_debian", "kernel_debian_prepared", "kernel_dsc", "kern
+ # Installation archives and source-built kbuild tools use the existing shared lock.
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+ bazel_dep(name = "rules_cc", version = "0.2.20")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
+ apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+ use_repo(apt, "build_tools")
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/README.md b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/README.md
+index b586959bc784e7ec9d9705e708430a0d978f66f6..19dd83e7304b812fcd21849751f07bc025e83def 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/README.md
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/README.md
+@@ -1,6 +1,10 @@
+-# sonic-linux-kernel 0.0.6
++# sonic-linux-kernel 0.0.7
+ 
+-This release uses the source commit pinned by sonic-buildimage master,
++This release upgrades the shared Bazel tools to sonic-build-infra 0.0.46. The
++registered module and its standalone cache consumer select the same upstream
++producer commit, `be56281eb6c0a868f663ca0167e12c95d014e108`.
++
++It uses the source commit pinned by sonic-buildimage master,
+ `966f3fa27cb8298fd6875fe7b538c9ecb392284f` from sonic-net/sonic-linux-kernel.
+ It has the same Git tree as the 0.0.5 source,
+ `86e9ae21682cd2eec0101833489ef52fadbe6cf4`.
+@@ -17,3 +21,8 @@ Both AMD64 and ARM64 builds use the archive checksums from Debian's
+ The registry presubmit builds the runtime, debug, headers and kbuild Debian
+ packages, the runtime TAR, package metadata, control archive and boot files.
+ It also runs the producer, installer and tool generation tests.
++
++The overlay backports the Speakup host-generator fix proposed in
++[sonic-net/sonic-linux-kernel#679](https://github.com/sonic-net/sonic-linux-kernel/pull/679)
++so the pinned kernel builds when Bazel supplies absolute source paths longer than
++255 bytes. The patch is included in the registry entry.
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/MODULE.bazel b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/MODULE.bazel
+index 40c6f18deef5a9acda0d3bc1b6b86ef12e75d7eb..f103b4ea395cee887abf47664e237e964545da48 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/MODULE.bazel
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/MODULE.bazel
+@@ -1,12 +1,12 @@
+ module(
+     name = "sonic-linux-kernel",
+-    version = "0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f",
++    version = "0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f",
+ )
+ 
+ bazel_dep(name = "platforms", version = "1.1.0")
+ bazel_dep(name = "patchelf", version = "0.18.0.bcr.1")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+ python.toolchain(python_version = "3.13")
+@@ -17,6 +17,6 @@ use_repo(sources, "kernel_debian", "kernel_debian_prepared", "kernel_dsc", "kern
+ # Installation archives and source-built kbuild tools use the existing shared lock.
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+ bazel_dep(name = "rules_cc", version = "0.2.20")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
+ apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+ use_repo(apt, "build_tools")
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/patches-sonic/speakup-allow-long-input-paths-in-map-generators.patch b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/patches-sonic/speakup-allow-long-input-paths-in-map-generators.patch
+new file mode 100644
+index 0000000000000000000000000000000000000000..4d5bbce03bf657f8457d98d67e50705d94a60ec8
+--- /dev/null
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/patches-sonic/speakup-allow-long-input-paths-in-map-generators.patch
+@@ -0,0 +1,44 @@
++Subject: [PATCH] speakup: allow long input paths in the keymap generators
++
++Kbuild can pass absolute source paths longer than 255 bytes when building
++out of tree. Both makemapdata and genmap then open a truncated filename.
++Size the pathname buffer for a Linux host path and check snprintf before
++opening it. Keymap contents and the target driver are unaffected.
++
++Signed-off-by: securely1g <securely1g@gmail.com>
++---
++--- a/drivers/accessibility/speakup/utils.h
+++++ b/drivers/accessibility/speakup/utils.h
++@@ -6,6 +6,7 @@
++  *  Copyright (C) 2003  David Borowski.
++  */
++ 
+++#include <limits.h>
++ #include <stdio.h>
++ 
++ #define MAXKEYS 512
++@@ -27,14 +28,21 @@
++ FILE *infile;
++ int lc;
++ 
++-char filename[256];
+++static char filename[PATH_MAX];
++ 
++ static inline void open_input(const char *dir_name, const char *name)
++ {
+++	int len;
+++
++ 	if (dir_name)
++-		snprintf(filename, sizeof(filename), "%s/%s", dir_name, name);
+++		len = snprintf(filename, sizeof(filename), "%s/%s", dir_name, name);
++ 	else
++-		snprintf(filename, sizeof(filename), "%s", name);
+++		len = snprintf(filename, sizeof(filename), "%s", name);
+++	if (len < 0 || (size_t)len >= sizeof(filename)) {
+++		fprintf(stderr, "input path too long: %s%s%s\n",
+++			dir_name ? dir_name : "", dir_name ? "/" : "", name);
+++		exit(1);
+++	}
++ 	infile = fopen(filename, "r");
++ 	if (infile == 0) {
++ 		fprintf(stderr, "can't open %s\n", filename);
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/cache-consumer/MODULE.bazel b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/cache-consumer/MODULE.bazel
+index 5ba7982e3b4c3fa3d15921a16f0d4f7aa05beb2d..f2e01640df46535c025ae6c0fbbd912b2bd956b4 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/cache-consumer/MODULE.bazel
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/cache-consumer/MODULE.bazel
+@@ -2,5 +2,5 @@
+ # tools/bazel/kernel/MODULE.bazel so both execute the same kernel action.
+ module(name = "sonic-kernel-cache-consumer")
+ 
+-bazel_dep(name = "sonic-linux-kernel", version = "0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f", repo_name = "sonic_linux_kernel")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "sonic-linux-kernel", version = "0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f", repo_name = "sonic_linux_kernel")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/sources.bzl b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/sources.bzl
+index 1677d07d8d0f4fdc74bfce9680f7f76b09d47736..59ef3ef4527c1162eafd49e56e966e8ede13a829 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/sources.bzl
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/overlay/tools/bazel/sources.bzl
+@@ -48,6 +48,8 @@ def _kernel_sources_impl(module_ctx):
+         line = line.partition("#")[0].strip()
+         if line:
+             patch_names.append("patches-sonic/" + line)
++    # Backport the proposed sonic-net/sonic-linux-kernel#679 fix to the pinned source.
++    patch_names.append("patches-sonic/speakup-allow-long-input-paths-in-map-generators.patch")
+     inputs = {name: Label("//:" + name) for name in patch_names}
+     for name in patch_names:
+         steps.append(json.encode({"op": "patch", "input": name, "format": "gnu"}))
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/presubmit.json b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/presubmit.json
+index 1249d7647a138fbcb5b0edc34122f13d269baa8d..b8ea5001acff95136fe706374899ca86b7a45419 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/presubmit.json
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/presubmit.json
+@@ -6,7 +6,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     }
+   ],
+diff --git a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/source.json b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/source.json
+index 6d1cb8af67b5da8f33e26ea87c564b7395ce9783..846e60f776a485a07548909e60a5df0b00852077 100644
+--- a/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/source.json
++++ b/modules/sonic-linux-kernel/0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f/source.json
+@@ -5,15 +5,16 @@
+   "overlay": {
+     ".bazelrc": "sha256-giQcpMuiKACh+oTqPtZpph+Y0sGJA4OV3dp03vN++eg=",
+     "BUILD.bazel": "sha256-fL4xROa+62xK1XeLee44BwhF1XSI/J4nvKisNJI/4Eg=",
+-    "MODULE.bazel": "sha256-eAOJXG0X3PV8aVvo7MOXF/Czuu7+R5zmBsVa2cuu+gs=",
++    "MODULE.bazel": "sha256-NJ+ScSMH8zGJYaO4IdLkzpXiNZcborQF/CCRYrCnKTA=",
+     "patches-debian/bazel-install-outputs.patch": "sha256-zoS87NnJirzdXE1+ZeTMV8Zvl/uPZUx4YEqwZiAaRhE=",
+     "patches-debian/bazel-relocatable-tools.patch": "sha256-1PKKHkSzdTLh+kR2Ul0P9XW8TnTwOjbnITP+bd1yhBQ=",
++    "patches-sonic/speakup-allow-long-input-paths-in-map-generators.patch": "sha256-wlDTL1GN51gedq8mBB8oh8ebNOWFIgucF7LrRbKWxhc=",
+     "tools/bazel/BUILD.bazel": "sha256-AosKvhFoDT/9dSgUiz6XHdGWDPia61NrSiKgel++uRo=",
+     "tools/bazel/README.md": "sha256-ZL0h2nrsD5lCc8xLdO4MK2D/UJA8kMe2bFaj/BdI00M=",
+     "tools/bazel/build.py": "sha256-INTanoVvGrR0c/DBJpfnGldPMefR6Psj1H/NyPp8Yv4=",
+     "tools/bazel/build_test.py": "sha256-eX6pgD6SqhNBc/K++MTApIcKzyX7Jn9MmB0DKTDNBRo=",
+     "tools/bazel/cache-consumer/.bazelrc": "sha256-gDMhGrrJqeCtsfAvhrrnUV1LiFpEwk9o9jPJZgsjgck=",
+-    "tools/bazel/cache-consumer/MODULE.bazel": "sha256-0OCK0c1Wo8GtCuT3/Ws742k5nIpvHRB+YdeoE5ZsSqo=",
++    "tools/bazel/cache-consumer/MODULE.bazel": "sha256-YDVMbsrT95G7vgiPk1huBZCM1LPyqT0IYqE59QHQZQI=",
+     "tools/bazel/collect_ci_artifacts.py": "sha256-B7RutAiQer8VOrHrDc7ygxfFl4dqU9Wa7Qln9JKIMn4=",
+     "tools/bazel/collect_ci_artifacts_test.py": "sha256-XL3/vOAEXQOwg2M+xwdebq9hZYxGk2UIg792UAnpJrk=",
+     "tools/bazel/kbuild_generate.py": "sha256-wNwQUXcVxJIEtGIEbG+FNy8LTwhOCC+EEcluSOGOaWw=",
+@@ -30,7 +31,7 @@
+     "tools/bazel/package_metadata.py": "sha256-gADpb4My8t+p2cBRnFLXZb8sBdEJmvNhm6aV7aDesto=",
+     "tools/bazel/prepared.BUILD.bazel": "sha256-UdhZNyn69p9ZEUpHFCxUYwZOfhd2LyOaLZwIDNXhMPo=",
+     "tools/bazel/runtime_metadata.py": "sha256-+I9YCZFooeRSVJ9n3ZelZWWr84HpkrJ5plTbunqFPcQ=",
+-    "tools/bazel/sources.bzl": "sha256-baAPuOr2385QE+XRuke2YU4LD8xLQY462fpcrh99Rv4=",
++    "tools/bazel/sources.bzl": "sha256-gVQCrt0eQS7bFiuDasbdsKXI7VZ9MtQi6pR4Mx5oaE0=",
+     "tools/bazel/stage_kernel.py": "sha256-2pnNi31dsxfNdyMotQ0jsiuddjDqIVtMxSSKeomwJcs=",
+     "tools/bazel/stage_kernel_test.py": "sha256-Gi4NLBLd13+B4J4hn2NSQK3v8d/y9Dk2fApmyjBtziI=",
+     "tools/bazel/verify_cache.py": "sha256-BwCON91rQgbU4McDlfmtJ5GKsUgrw+yWWna4RNqldQY=",
+diff --git a/modules/sonic-linux-kernel/metadata.json b/modules/sonic-linux-kernel/metadata.json
+index 7f34e0efa905f7f7b716537cf34b023aff9f6544..4a723c8c34d460bae8a8bfc887ab62c639ed1472 100644
+--- a/modules/sonic-linux-kernel/metadata.json
++++ b/modules/sonic-linux-kernel/metadata.json
+@@ -2,6 +2,7 @@
+   "versions": [
+     "0.0.4-96c621843a2bc9dbbe17eb890c8c6e1cea5e834b",
+     "0.0.5-dea1b2300ab2ec706810817d97ff3761379eb3f0",
+-    "0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f"
++    "0.0.6-966f3fa27cb8298fd6875fe7b538c9ecb392284f",
++    "0.0.7-966f3fa27cb8298fd6875fe7b538c9ecb392284f"
+   ]
+ }
