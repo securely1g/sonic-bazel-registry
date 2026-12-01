@@ -1,7 +1,3 @@
-## Dependency refresh for `1.15.0.sonic.6`
-
-This candidate retains the `1.15.0.sonic.5` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
-
 # Native BMv2 for SONiC
 
 Builds the fixed BMv2 1.15.0-9 input from `src/p4lang/Makefile` with native Bazel C/C++ rules. The ordered source preparation applies Debian’s series and all three SONiC patches. PI is consumed through the native `p4lang-pi@0.1.3.sonic.6` public libraries. System libraries and execution tools share the existing production APT lock.
@@ -12,7 +8,7 @@ Public interfaces: `p4lang-bmv2.runtime`, `p4lang-bmv2.runtime.debug_symbols`, `
 
 The original 54 default Automake test entries are represented by `upstream_tests`. Each test also has a same-named public suite, and presubmit lists the individual entries so the registry collector checks every executed test summary. `check_programs` also builds the upstream check-only and non-installed programs. Stress tests retain their original disabled selection. The two gRPC checks use the shared native target-runtime rules with declared APT and PI/BMv2 TAR payloads; their upstream source and assertions are preserved. `package_test` exercises installed programs, the public SDK, generated Thrift Python interfaces, library SONAMEs and matching DWARF/build-id/debuglink data. Privileged network forwarding is outside this installation check.
 
-The original archive and Debian packaging come from the p4lang OBS project for Debian 11. The checksum-pinned registry release mirror supplies the same two files used in BMv2 .4. Ordered source preparation also retains the OBS origins as fallbacks.
+The original archive and Debian packaging come from the p4lang OBS project for Debian 11. The registry and ordered source preparation fetch both archives directly from the project’s Debian 11 repository and verify their SHA-256 digests.
 
 Original source SHA256: `083bb907e45597af8e29ef3b0a92d33d282ba23840ddd5cfb8372d2f030ab415`. Debian archive SHA256: `30941da6dde4cbbefaa9a12dfffa260115b3b63c6d56b3112b3baee953636179`. The original archive retains revision `68f4a978f465fd76e98fcdecb762981843fb7310`; its version suffix is preserved. The registry archive supplies the module entry, while the shared ordered source repository merges Debian metadata and patches for compilation. Identical original-archive downloads share Bazel’s checksum cache; the two extraction stages remain separate.
 

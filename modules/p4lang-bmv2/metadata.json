@@ -11,7 +11,8 @@
     "github:p4lang/behavioral-model"
   ],
   "versions": [
-    "1.15.0.sonic.6"
+    "1.15.0.sonic.6",
+    "1.15.0.sonic.7"
   ],
   "yanked_versions": {}
 }
