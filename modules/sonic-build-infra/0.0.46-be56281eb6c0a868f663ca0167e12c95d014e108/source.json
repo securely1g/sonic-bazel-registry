@@ -1,10 +1,13 @@
 {
-  "url": "https://github.com/securely1g/sonic-build-infra/archive/77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de.tar.gz",
-  "strip_prefix": "sonic-build-infra-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
-  "integrity": "sha256-D+wwlV4qphdP9c8K2ynlEB7CxzG5+3an1f4SKFPaHvc=",
+  "url": "https://github.com/sonic-net/sonic-build-infra/archive/be56281eb6c0a868f663ca0167e12c95d014e108.tar.gz",
+  "strip_prefix": "sonic-build-infra-be56281eb6c0a868f663ca0167e12c95d014e108",
+  "integrity": "sha256-WsmXBHE6JzkBe7guLst86c71crhPxaEPFaH1j8X0jlE=",
   "patches": {
-    "0001-bump-version.patch": "sha256-xNVSmSf3iCgpSqd07+xt0GdRp44U1jODkbWCytZNadE=",
-    "0002-registry-cross-test-visibility.patch": "sha256-2+0NUZ9mcSHEHa+PIU3NVGG8uFBEgaA8LC9wDkg+GrY="
+    "0001-bump-version.patch": "sha256-6uWiRW7aWIq0Ehgzz1RicTx307Ric6HxJU07TpjUsfI=",
+    "0002-registry-cross-test-visibility.patch": "sha256-2+0NUZ9mcSHEHa+PIU3NVGG8uFBEgaA8LC9wDkg+GrY=",
+    "0003-use-official-wpa-manuals.patch": "sha256-3ee9p9kgwgI7XB66JrvgrD2sbRBjExBJY5NEa+X12Cs=",
+    "0004-select-official-rules-go.patch": "sha256-RYBC6XiE9IoWAvGAWsaFAnbknswJO7RhtWeLKIkjT84=",
+    "0005-select-official-apt-tools.patch": "sha256-RthNm8qbwAVkrJsUlfM4ztZGCygDUAYhEcT3AUne7hA="
   },
   "patch_strip": 1,
   "overlay": {

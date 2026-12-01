@@ -2285,17 +2285,19 @@ class Arm64RoutingTests(FixtureTestCase):
             with self.subTest(module=module, cross=cross, flags=flags):
                 self.assertEqual(registry_ci.cross_test_timeout_flags(module, "1.15.0.sonic.5", cross, flags), expected)
 
-    def test_sairedis_cross_comparisons_get_the_existing_long_qemu_budget(self):
-        for cross, flags, expected in (
-            (True, [], ["--test_timeout=180,2700,2700,7200"]),
-            (False, [], []),
-            (True, ["--test_timeout=42"], []),
-            (True, ["--test_timeout", "42"], []),
+    def test_cross_comparisons_and_runtime_packaging_get_a_longer_qemu_budget(self):
+        for module, version in (
+            ("sonic-sairedis", "0.0.5-6b9b254c0d083f3c75e20c61e88e083a7acf0a67"),
+            ("sonic-build-infra", "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108"),
         ):
-            with self.subTest(cross=cross, flags=flags):
-                self.assertEqual(registry_ci.cross_test_timeout_flags(
-                    "sonic-sairedis", "0.0.5-6b9b254c0d083f3c75e20c61e88e083a7acf0a67",
-                    cross, flags), expected)
+            for cross, flags, expected in (
+                (True, [], ["--test_timeout=180,2700,2700,7200"]),
+                (False, [], []),
+                (True, ["--test_timeout=42"], []),
+                (True, ["--test_timeout", "42"], []),
+            ):
+                with self.subTest(module=module, cross=cross, flags=flags):
+                    self.assertEqual(registry_ci.cross_test_timeout_flags(module, version, cross, flags), expected)
 
     def test_changed_published_source_is_still_rejected(self):
         self.arm_entry("alpha", "1.0.0")
