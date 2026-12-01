@@ -1,12 +1,12 @@
 Registry release comparison: monit 5.34.3.sonic.2 -> 5.34.3.sonic.3
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: efe39540b2a2fa1f0507392c2c12a404cfa62cea
+Candidate: 5c48d45338951de313fb66e47d117c7ae4ef0a44
 Start from the base with modules/monit/5.34.3.sonic.3 absent.
 cp -a modules/monit/5.34.3.sonic.2 modules/monit/5.34.3.sonic.3
 git apply --check monit.patch && git apply monit.patch
 
 diff --git a/modules/monit/5.34.3.sonic.3/MODULE.bazel b/modules/monit/5.34.3.sonic.3/MODULE.bazel
-index 2047d0cd717f4661eb88321d40f069f4eec126d2..671ab3276e88cd1025c40820ef8760178c615e7c 100644
+index 2047d0cd717f4661eb88321d40f069f4eec126d2..8b447c9edf7effdd68ef52e28a3cf2db4725fd85 100644
 --- a/modules/monit/5.34.3.sonic.3/MODULE.bazel
 +++ b/modules/monit/5.34.3.sonic.3/MODULE.bazel
 @@ -1,6 +1,6 @@
@@ -17,6 +17,17 @@ index 2047d0cd717f4661eb88321d40f069f4eec126d2..671ab3276e88cd1025c40820ef876017
  )
  
  bazel_dep(name = "bazel_skylib", version = "1.9.2")
+@@ -8,8 +8,8 @@ bazel_dep(name = "rules_cc", version = "0.2.20")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+ apt.import_lock(lock = "@sonic_build_infra//apt:apt.lock.json")
 diff --git a/modules/monit/5.34.3.sonic.3/README.md b/modules/monit/5.34.3.sonic.3/README.md
 index 5eb844178fff0dc66f837dd252cb60dbc124e223..6e73181256375766c9910377bbc6dc3a646a9247 100644
 --- a/modules/monit/5.34.3.sonic.3/README.md
@@ -31,7 +42,7 @@ index 5eb844178fff0dc66f837dd252cb60dbc124e223..6e73181256375766c9910377bbc6dc3a
  # Monit 5.34.3 SONiC native module
  
 diff --git a/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel b/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel
-index 393b8da2ca73ee76505c3dabd86bc52e0c3e7e02..7d1d291f7c2b9cf8573b5a3b16555b5fb9f2439d 100644
+index 393b8da2ca73ee76505c3dabd86bc52e0c3e7e02..068812380a71db76ca0acc3232fe8a0a22c09e4c 100644
 --- a/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel
 +++ b/modules/monit/5.34.3.sonic.3/overlay/MODULE.bazel
 @@ -1,10 +1,10 @@
@@ -47,8 +58,32 @@ index 393b8da2ca73ee76505c3dabd86bc52e0c3e7e02..7d1d291f7c2b9cf8573b5a3b16555b5f
  )
  
  bazel_dep(name = "bazel_skylib", version = "1.9.2")
+@@ -12,8 +12,8 @@ bazel_dep(name = "rules_cc", version = "0.2.20")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+ apt.import_lock(lock = "@sonic_build_infra//apt:apt.lock.json")
+diff --git a/modules/monit/5.34.3.sonic.3/presubmit.json b/modules/monit/5.34.3.sonic.3/presubmit.json
+index 86a8b31b0f0bbf5f7f5e9642d54a6d688d1a8b25..7618caaaedc8a1b103f144d8d147e4df954a37ac 100644
+--- a/modules/monit/5.34.3.sonic.3/presubmit.json
++++ b/modules/monit/5.34.3.sonic.3/presubmit.json
+@@ -6,7 +6,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     }
+   ],
 diff --git a/modules/monit/5.34.3.sonic.3/source.json b/modules/monit/5.34.3.sonic.3/source.json
-index 7b3e867771240a20fb4b517cc17577d5358a0e12..3eca0a76aa17e99e4e579baa2cd222f0e61f6aee 100644
+index 7b3e867771240a20fb4b517cc17577d5358a0e12..68597832153d7430d871f3fc0a7439f48027ba93 100644
 --- a/modules/monit/5.34.3.sonic.3/source.json
 +++ b/modules/monit/5.34.3.sonic.3/source.json
 @@ -1,11 +1,11 @@
@@ -63,7 +98,7 @@ index 7b3e867771240a20fb4b517cc17577d5358a0e12..3eca0a76aa17e99e4e579baa2cd222f0
    "overlay": {
      "BUILD.bazel": "sha256-9S6+8vuTA9+y40BX7ibDb0UVidby7NgPR1QwYso4ozU=",
 -    "MODULE.bazel": "sha256-YCg1Tx8ma7D/mo/MpwDesHGT3bGHR33Fp5oFe/vjyV4=",
-+    "MODULE.bazel": "sha256-Wccz/YqJ6y/gE+hokqoGsUfb0cPBRp0vpVpNnLIhu7g=",
++    "MODULE.bazel": "sha256-M4B7UtJ34ZZhahIpNk8UUIFH8dEaXrJpOgxRcdK3LeE=",
      "config.h.tpl": "sha256-qFCOki886X4mfR9p0jH/dMy0+2Cmo4NmFwGBiOw9SMw=",
      "debian.BUILD.bazel": "sha256-1a2JokjlzSuMfUGTRUe1pM6K5VC04S4W71m0+mDWPS8=",
      "installation_test.py": "sha256-o2H0lGytFDRnWvFu0vYu7XgqBb+3szKPaWGgItg23vY=",

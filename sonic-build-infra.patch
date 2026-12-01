@@ -1,12 +1,12 @@
 Registry release comparison: sonic-build-infra 0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de -> 0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: e6a75ebebbd07e7c858fbcb1582440350aaa7f8b
+Candidate: 1bc87c83c6bc6931d308b657890d5a56ae1c3bc7
 Start from the base with modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108 absent.
 cp -a modules/sonic-build-infra/0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108
 git apply --check sonic-build-infra.patch && git apply sonic-build-infra.patch
 
 diff --git a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel
-index a39ed30026ed9f5e7236f4d22b0c2c72e16d2796..96f79052420257e2fd6fa096f8abbfcd41fd3155 100644
+index a39ed30026ed9f5e7236f4d22b0c2c72e16d2796..69cc153aa371316c259f09aca97e72432e6b6230 100644
 --- a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel
 +++ b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel
 @@ -1,7 +1,7 @@
@@ -18,6 +18,15 @@ index a39ed30026ed9f5e7236f4d22b0c2c72e16d2796..96f79052420257e2fd6fa096f8abbfcd
      bazel_compatibility = [
          ">=8.5.1",
          "<=8.5.1",
+@@ -43,7 +43,7 @@ bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.3", dev_dependency = Tr
+ 
+ # The SONiC patch sorts above upstream 0.9.4 without a root override.
+ # Share the prepared APT graph across dependency sets in the module lock.
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
+ 
+ # One multiarch directory shared by GCC and Clang on both architectures.
+ # Consumers import this same repository through use_extension/use_repo.
 @@ -418,7 +418,7 @@ register_toolchains(
  
  # Tests use the consuming root's selected Go SDK. The development SDK below
@@ -172,11 +181,41 @@ index 0000000000000000000000000000000000000000..ad26d53ee275bf325a1bc45648330d1c
 ++bazel_dep(name = "rules_go", version = "0.65.0.sonic.3", repo_name = "io_bazel_rules_go")
 + 
 + go_sdk = use_extension("@io_bazel_rules_go//go:extensions.bzl", "go_sdk", dev_dependency = True)
+diff --git a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/patches/0005-select-official-apt-tools.patch b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/patches/0005-select-official-apt-tools.patch
+new file mode 100644
+index 0000000000000000000000000000000000000000..51eba0af21aaca48aa5e2030d2f55e8be5507e83
+--- /dev/null
++++ b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/patches/0005-select-official-apt-tools.patch
+@@ -0,0 +1,11 @@
++--- a/MODULE.bazel
+++++ b/MODULE.bazel
++@@ -43,7 +43,7 @@
++ 
++ # The SONiC patch sorts above upstream 0.9.4 without a root override.
++ # Share the prepared APT graph across dependency sets in the module lock.
++-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++ 
++ # One multiarch directory shared by GCC and Clang on both architectures.
++ # Consumers import this same repository through use_extension/use_repo.
+diff --git a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/presubmit.json b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/presubmit.json
+index da3ac90f6bc141617ebfde52555a1a67bd6ff7ad..371fd9aefc25700050d0903e4a1c92280e333ce4 100644
+--- a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/presubmit.json
++++ b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/presubmit.json
+@@ -10,7 +10,7 @@
+     },
+     {
+       "name": "rules_distroless",
+-      "version": "0.9.4.sonic.26"
++      "version": "0.9.4.sonic.27"
+     }
+   ],
+   "platforms": {
 diff --git a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/source.json b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/source.json
-index 77caea4fa02e8c960fd759a5b138e1f8549622a2..71e6ffc0d41b8e20ce2ea0aca3c46bb97a60e5d3 100644
+index 77caea4fa02e8c960fd759a5b138e1f8549622a2..68c88a05d2563b60a70e42266e6e950547499cf2 100644
 --- a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/source.json
 +++ b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/source.json
-@@ -1,10 +1,12 @@
+@@ -1,10 +1,13 @@
  {
 -  "url": "https://github.com/securely1g/sonic-build-infra/archive/77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de.tar.gz",
 -  "strip_prefix": "sonic-build-infra-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
@@ -190,7 +229,8 @@ index 77caea4fa02e8c960fd759a5b138e1f8549622a2..71e6ffc0d41b8e20ce2ea0aca3c46bb9
 +    "0001-bump-version.patch": "sha256-6uWiRW7aWIq0Ehgzz1RicTx307Ric6HxJU07TpjUsfI=",
 +    "0002-registry-cross-test-visibility.patch": "sha256-2+0NUZ9mcSHEHa+PIU3NVGG8uFBEgaA8LC9wDkg+GrY=",
 +    "0003-use-official-wpa-manuals.patch": "sha256-3ee9p9kgwgI7XB66JrvgrD2sbRBjExBJY5NEa+X12Cs=",
-+    "0004-select-official-rules-go.patch": "sha256-RYBC6XiE9IoWAvGAWsaFAnbknswJO7RhtWeLKIkjT84="
++    "0004-select-official-rules-go.patch": "sha256-RYBC6XiE9IoWAvGAWsaFAnbknswJO7RhtWeLKIkjT84=",
++    "0005-select-official-apt-tools.patch": "sha256-RthNm8qbwAVkrJsUlfM4ztZGCygDUAYhEcT3AUne7hA="
    },
    "patch_strip": 1,
    "overlay": {

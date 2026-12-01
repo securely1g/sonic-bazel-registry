@@ -1,20 +1,29 @@
 Registry release comparison: bash 5.2.37.sonic.3 -> 5.2.37.sonic.4
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: 04bb3bf270a4fff057e99b723dc6b00bb9fd6812
+Candidate: 49197fd323c26becd4bf867b3ae1c779939c57cb
 Start from the base with modules/bash/5.2.37.sonic.4 absent.
 cp -a modules/bash/5.2.37.sonic.3 modules/bash/5.2.37.sonic.4
 git apply --check bash.patch && git apply bash.patch
 
 diff --git a/modules/bash/5.2.37.sonic.4/MODULE.bazel b/modules/bash/5.2.37.sonic.4/MODULE.bazel
-index f73421e926b84773943c060e5e5dd7156be55798..43006eef235540d9962d5de9e1bf82e624f50ec5 100644
+index f73421e926b84773943c060e5e5dd7156be55798..3f0ae09a5a782c28f7294b21cf67cf7eedb0ff39 100644
 --- a/modules/bash/5.2.37.sonic.4/MODULE.bazel
 +++ b/modules/bash/5.2.37.sonic.4/MODULE.bazel
-@@ -1,4 +1,4 @@
+@@ -1,11 +1,11 @@
 -module(name = "bash", version = "5.2.37.sonic.3")
 +module(name = "bash", version = "5.2.37.sonic.4")
  bazel_dep(name = "bazel_skylib", version = "1.9.2")
  bazel_dep(name = "rules_cc", version = "0.2.20")
  bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ # Keep standalone builds on the same declared compiler as consumers.
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+ use_repo(gcc, "gcc_toolchains")
 diff --git a/modules/bash/5.2.37.sonic.4/README.md b/modules/bash/5.2.37.sonic.4/README.md
 index 462f0d74d043ab6dd834a290a23081286e7f9c03..225c6b7037bf4d0fa21f453ed12ca3546c4201f7 100644
 --- a/modules/bash/5.2.37.sonic.4/README.md
@@ -28,10 +37,10 @@ index 462f0d74d043ab6dd834a290a23081286e7f9c03..225c6b7037bf4d0fa21f453ed12ca354
  
  Builds the existing Debian 5.2.37-2 and SONiC plugin sources with native C/C++ rules on Linux AMD64 and ARM64. The original source archives and patch order remain fixed.
 diff --git a/modules/bash/5.2.37.sonic.4/overlay/MODULE.bazel b/modules/bash/5.2.37.sonic.4/overlay/MODULE.bazel
-index d7e0a2af25a8554d37b31cdfe26d5d5c75b2a723..8e6a51fc76de05b550e8f2625b6e510e4bb16b51 100644
+index d7e0a2af25a8554d37b31cdfe26d5d5c75b2a723..00bdd3d232765577c1ba082afa2d765faea3c578 100644
 --- a/modules/bash/5.2.37.sonic.4/overlay/MODULE.bazel
 +++ b/modules/bash/5.2.37.sonic.4/overlay/MODULE.bazel
-@@ -1,8 +1,8 @@
+@@ -1,15 +1,15 @@
  # AUTO-GENERATED. DO NOT EDIT MANUALLY.
  # Source: ../MODULE.bazel
 -# Generator: python3 ci/registry_ci.py sync-module --module bash --version 5.2.37.sonic.3
@@ -42,8 +51,30 @@ index d7e0a2af25a8554d37b31cdfe26d5d5c75b2a723..8e6a51fc76de05b550e8f2625b6e510e
  bazel_dep(name = "bazel_skylib", version = "1.9.2")
  bazel_dep(name = "rules_cc", version = "0.2.20")
  bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ # Keep standalone builds on the same declared compiler as consumers.
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+ use_repo(gcc, "gcc_toolchains")
+diff --git a/modules/bash/5.2.37.sonic.4/presubmit.json b/modules/bash/5.2.37.sonic.4/presubmit.json
+index 012a9d769d85a2903920009c6b2a1691be0a91dd..f35c64775a57bfe629232848c7f29b7be584f6a9 100644
+--- a/modules/bash/5.2.37.sonic.4/presubmit.json
++++ b/modules/bash/5.2.37.sonic.4/presubmit.json
+@@ -7,7 +7,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     }
+   ],
 diff --git a/modules/bash/5.2.37.sonic.4/source.json b/modules/bash/5.2.37.sonic.4/source.json
-index 124a64dff2a974e6c3fa8e39919350a22abe3fd1..451c1108875555398b3fa1e22a3511d498fa807e 100644
+index 124a64dff2a974e6c3fa8e39919350a22abe3fd1..9fa61136ec5ae9ce06718502973b580399714afe 100644
 --- a/modules/bash/5.2.37.sonic.4/source.json
 +++ b/modules/bash/5.2.37.sonic.4/source.json
 @@ -1,10 +1,10 @@
@@ -57,7 +88,7 @@ index 124a64dff2a974e6c3fa8e39919350a22abe3fd1..451c1108875555398b3fa1e22a3511d4
    "overlay": {
      "BUILD.bazel": "sha256-kmBCQyKWitwzolnEYF2nJPjhV2OC5QekmoE9cEwdNHQ=",
 -    "MODULE.bazel": "sha256-4r6whUykXvpoN20fZzKhVR1KYEAc/d15lSHqZqaXsNE=",
-+    "MODULE.bazel": "sha256-2JIyiU4YsA+0GVddPOeGUEXjA5CO0yjb/QXjt/UKKrM=",
++    "MODULE.bazel": "sha256-uEQL7cdSh/nXLQ3crZdiufsVx2yTsl5p7KMnP8OExRY=",
      "cli_test.py": "sha256-vj20vOwL/gp1EL15QG9KbKSjkEkIORnFCn7m4ZlxnCI=",
      "config.h.tpl": "sha256-0N5EC0yt5/i/+pe5edxAl1SkPqzGu4i0s6Hm8bT4wWw=",
      "debian.BUILD.bazel": "sha256-C8j6bSyRMcrroGofj5BpijQSZuDgdpoKxMJNV1RL3TU=",

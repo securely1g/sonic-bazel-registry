@@ -1,12 +1,12 @@
 Registry release comparison: libnss-tacplus 1.0.4.sonic.2 -> 1.0.4.sonic.3
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: a0194f94656729bf165ecdca371826d600c89aa2
+Candidate: 8ab1baef81a14d7db1cb562bdad678516fe4f4b4
 Start from the base with modules/libnss-tacplus/1.0.4.sonic.3 absent.
 cp -a modules/libnss-tacplus/1.0.4.sonic.2 modules/libnss-tacplus/1.0.4.sonic.3
 git apply --check libnss-tacplus.patch && git apply libnss-tacplus.patch
 
 diff --git a/modules/libnss-tacplus/1.0.4.sonic.3/MODULE.bazel b/modules/libnss-tacplus/1.0.4.sonic.3/MODULE.bazel
-index 4be1dd69b13874c05e09217e40fd64dffc4e3dc1..971d8f2236e3eebe7a183c82c4261796c51f5ff0 100644
+index 4be1dd69b13874c05e09217e40fd64dffc4e3dc1..7ec7c2757fbdca4574ede257692c754378187bf2 100644
 --- a/modules/libnss-tacplus/1.0.4.sonic.3/MODULE.bazel
 +++ b/modules/libnss-tacplus/1.0.4.sonic.3/MODULE.bazel
 @@ -1,6 +1,6 @@
@@ -17,11 +17,15 @@ index 4be1dd69b13874c05e09217e40fd64dffc4e3dc1..971d8f2236e3eebe7a183c82c4261796
  )
  
  bazel_dep(name = "bazel_skylib", version = "1.9.2")
-@@ -10,7 +10,7 @@ bazel_dep(name = "platforms", version = "1.0.0")
+@@ -8,9 +8,9 @@ bazel_dep(name = "rules_cc", version = "0.2.20")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
  bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
- bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
- bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
 -bazel_dep(name = "pam-tacplus", version = "1.4.1.sonic.2")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
 +bazel_dep(name = "pam-tacplus", version = "1.4.1.sonic.3")
  
  apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
@@ -39,7 +43,7 @@ index 49f790acb3a36f3fd28b28d68ef96bce4fb3c285..f1ce9a4875cc57aad3da48eda46d39de
  
 +The module selects the upstream `pam-tacplus@1.4.1.sonic.3` release for the TACACS+ library.
 diff --git a/modules/libnss-tacplus/1.0.4.sonic.3/overlay/MODULE.bazel b/modules/libnss-tacplus/1.0.4.sonic.3/overlay/MODULE.bazel
-index 4073e928b1cd448cc0d578a9d45073761b97d31c..c899e4cb1133248ce06fdd0d1e8f67f4168e14c8 100644
+index 4073e928b1cd448cc0d578a9d45073761b97d31c..a721778c96b99f6194156a97e6e4f75023c3a06b 100644
 --- a/modules/libnss-tacplus/1.0.4.sonic.3/overlay/MODULE.bazel
 +++ b/modules/libnss-tacplus/1.0.4.sonic.3/overlay/MODULE.bazel
 @@ -1,10 +1,10 @@
@@ -55,17 +59,34 @@ index 4073e928b1cd448cc0d578a9d45073761b97d31c..c899e4cb1133248ce06fdd0d1e8f67f4
  )
  
  bazel_dep(name = "bazel_skylib", version = "1.9.2")
-@@ -14,7 +14,7 @@ bazel_dep(name = "platforms", version = "1.0.0")
+@@ -12,9 +12,9 @@ bazel_dep(name = "rules_cc", version = "0.2.20")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+ bazel_dep(name = "platforms", version = "1.0.0")
  bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
- bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
- bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
 -bazel_dep(name = "pam-tacplus", version = "1.4.1.sonic.2")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
 +bazel_dep(name = "pam-tacplus", version = "1.4.1.sonic.3")
  
  apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
  apt.import_lock(lock = "@sonic_build_infra//apt:apt.lock.json")
+diff --git a/modules/libnss-tacplus/1.0.4.sonic.3/presubmit.json b/modules/libnss-tacplus/1.0.4.sonic.3/presubmit.json
+index c49e464282990b262dfced4339bd24ac2b63fcf5..9da69a8f651bfc446681f060c4b519e2d6933eae 100644
+--- a/modules/libnss-tacplus/1.0.4.sonic.3/presubmit.json
++++ b/modules/libnss-tacplus/1.0.4.sonic.3/presubmit.json
+@@ -6,7 +6,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     }
+   ],
 diff --git a/modules/libnss-tacplus/1.0.4.sonic.3/source.json b/modules/libnss-tacplus/1.0.4.sonic.3/source.json
-index db0ab6792f2d43f512a912ac5f494c941dc6ace5..d3fe959b899401a9f165455fafe1b080d27cc504 100644
+index db0ab6792f2d43f512a912ac5f494c941dc6ace5..68e928bc502c7dd7e4f2197bb2e9e4c3561f760b 100644
 --- a/modules/libnss-tacplus/1.0.4.sonic.3/source.json
 +++ b/modules/libnss-tacplus/1.0.4.sonic.3/source.json
 @@ -1,11 +1,11 @@
@@ -80,7 +101,7 @@ index db0ab6792f2d43f512a912ac5f494c941dc6ace5..d3fe959b899401a9f165455fafe1b080
    "overlay": {
      "BUILD.bazel": "sha256-+9an3Khgsd76EL+jEZUkU74vxSRxdnYKsFTv0bYIm1U=",
 -    "MODULE.bazel": "sha256-bNGaqhqk3XS8WPO65o3LGqHe92oMQWN9/CpRpW8QeTo=",
-+    "MODULE.bazel": "sha256-VNnMPQ9OD8ytFxyAApbTzV5SvyMol9/m6Ui3NEU6GQI=",
++    "MODULE.bazel": "sha256-vT/HxKxhSGDfx1LvE8ZO+6AIfBeCjTKqMqUdVoqtg9Y=",
      "config.h.tpl": "sha256-q7m5l/CqP11Dmg/H6EVY9PWQFrLInkBUBZH9c7hLnac=",
      "installation_test.py": "sha256-EP2Q1rR8atWhdhcUapLi0dkh0/XC+oUYn7NHsijhdJk=",
      "nss_install_strip.bzl": "sha256-bO7CjU8FXdN+GDtQLgaKH7lAwRc4xsO3/Q4jRoxk9OY=",

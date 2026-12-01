@@ -1,20 +1,26 @@
 Registry release comparison: ifupdown2 3.0.0.sonic.2 -> 3.0.0.sonic.3
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: a6604499b39778c9498730ae99745718cc7bd378
+Candidate: 748da425737186a6824da6cf93c6a3284994a362
 Start from the base with modules/ifupdown2/3.0.0.sonic.3 absent.
 cp -a modules/ifupdown2/3.0.0.sonic.2 modules/ifupdown2/3.0.0.sonic.3
 git apply --check ifupdown2.patch && git apply ifupdown2.patch
 
 diff --git a/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel b/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel
-index 6e4ad4d4d65a85861dbb48fe3228ea0464ac800d..ebb07845fd6e4b5db6c950e0fa63cd5c845552c4 100644
+index 6e4ad4d4d65a85861dbb48fe3228ea0464ac800d..a61bddd845240626f9793c780d71b0e8c98d21be 100644
 --- a/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel
 +++ b/modules/ifupdown2/3.0.0.sonic.3/MODULE.bazel
-@@ -1,4 +1,4 @@
+@@ -1,9 +1,9 @@
 -module(name = "ifupdown2", version = "3.0.0.sonic.2")
 +module(name = "ifupdown2", version = "3.0.0.sonic.3")
  bazel_dep(name = "bazel_skylib", version = "1.8.2")
  bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
  bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+ http_archive(
 diff --git a/modules/ifupdown2/3.0.0.sonic.3/README.md b/modules/ifupdown2/3.0.0.sonic.3/README.md
 index f132027595236d3dbbd65134902b9b5ea9a3317b..1ad927024efa84e0d4bdd8ccd46fcc3e4fcf4a19 100644
 --- a/modules/ifupdown2/3.0.0.sonic.3/README.md
@@ -29,10 +35,10 @@ index f132027595236d3dbbd65134902b9b5ea9a3317b..1ad927024efa84e0d4bdd8ccd46fcc3e
  # ifupdown2 3.0.0
  
 diff --git a/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel b/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel
-index d64aa1ed99d7eb52d495c1367dd81ed3f5b06e36..2386a5b295655e235f335abf1c45623ce36c0998 100644
+index d64aa1ed99d7eb52d495c1367dd81ed3f5b06e36..d323bb6d72f0eec9bffc6b91b7e6c749a8687dc4 100644
 --- a/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel
 +++ b/modules/ifupdown2/3.0.0.sonic.3/overlay/MODULE.bazel
-@@ -1,8 +1,8 @@
+@@ -1,13 +1,13 @@
  # AUTO-GENERATED. DO NOT EDIT MANUALLY.
  # Source: ../MODULE.bazel
 -# Generator: python3 ci/registry_ci.py sync-module --module ifupdown2 --version 3.0.0.sonic.2
@@ -43,8 +49,27 @@ index d64aa1ed99d7eb52d495c1367dd81ed3f5b06e36..2386a5b295655e235f335abf1c45623c
  bazel_dep(name = "bazel_skylib", version = "1.8.2")
  bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
  bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "tar.bzl", version = "0.10.5.sonic.2")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+ http_archive(
+diff --git a/modules/ifupdown2/3.0.0.sonic.3/presubmit.json b/modules/ifupdown2/3.0.0.sonic.3/presubmit.json
+index 773eb009efbb7c818ce3f76397361b054e228b35..b10ad2e2dba179d59ece4a424ada730420246474 100644
+--- a/modules/ifupdown2/3.0.0.sonic.3/presubmit.json
++++ b/modules/ifupdown2/3.0.0.sonic.3/presubmit.json
+@@ -6,7 +6,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     }
+   ],
 diff --git a/modules/ifupdown2/3.0.0.sonic.3/source.json b/modules/ifupdown2/3.0.0.sonic.3/source.json
-index 0a0fda5db12a7aa4e7350a0493a3be4dfb4105d1..7bd7ba10ac7b5d214a3f960bbece66b35b5f6e61 100644
+index 0a0fda5db12a7aa4e7350a0493a3be4dfb4105d1..b7d4a77accb8b845559658635e97e6e1050c1346 100644
 --- a/modules/ifupdown2/3.0.0.sonic.3/source.json
 +++ b/modules/ifupdown2/3.0.0.sonic.3/source.json
 @@ -1,10 +1,10 @@
@@ -58,7 +83,7 @@ index 0a0fda5db12a7aa4e7350a0493a3be4dfb4105d1..7bd7ba10ac7b5d214a3f960bbece66b3
    "overlay": {
      "BUILD.bazel": "sha256-5SFXcK7ci+hfPQIrR4heXqEaIUrNRHilZSojuOQoCgI=",
 -    "MODULE.bazel": "sha256-riIDvCZLilERLyQGx3kM0CpCDkZ7ZnvA7iSU28tR8VE=",
-+    "MODULE.bazel": "sha256-fMpWlXqe79WX1j3X0mXwDqklrufZDhiVVWDU+7XisQk=",
++    "MODULE.bazel": "sha256-H5Zrc7uZhjjJfX/9MKez8jMbVJx58kPDY/wpDDUk0lg=",
      "changelog.py": "sha256-bFRIXfA/BiRM+LfUv4tmaPnQ6ff3gw/zl4Tv/giDhVQ=",
      "package.bzl": "sha256-ukVhYznb3RUv97SgPVekJSIdYkBmpK1/kyCZHnCW3zU=",
      "rst_manpage.py": "sha256-snxz5TOoH52d9OJ6unHblZNRO8nxOjpgpPmSaEjGM2U=",

@@ -1,20 +1,29 @@
 Registry release comparison: p4lang-pi 0.1.3.sonic.7 -> 0.1.3.sonic.8
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: e74b07e088d53b96009c02f5563336ee17c1cc53
+Candidate: e5fbb028b5b002a4f44396b06a7b816d464e3784
 Start from the base with modules/p4lang-pi/0.1.3.sonic.8 absent.
 cp -a modules/p4lang-pi/0.1.3.sonic.7 modules/p4lang-pi/0.1.3.sonic.8
 git apply --check p4lang-pi.patch && git apply p4lang-pi.patch
 
 diff --git a/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel b/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel
-index 5a312011fca85c2357287285c51525a6c35626bf..b918da39b0e6a38c0250611f886bee5fdce6e549 100644
+index 5a312011fca85c2357287285c51525a6c35626bf..a1840528d07d7edae11e8bc9efe6c449c4e10682 100644
 --- a/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel
 +++ b/modules/p4lang-pi/0.1.3.sonic.8/MODULE.bazel
-@@ -1,4 +1,4 @@
+@@ -1,11 +1,11 @@
 -module(name = "p4lang-pi", version = "0.1.3.sonic.7")
 +module(name = "p4lang-pi", version = "0.1.3.sonic.8")
  
  bazel_dep(name = "platforms", version = "1.1.0")
  bazel_dep(name = "bazel_skylib", version = "1.9.0")
+ bazel_dep(name = "rules_cc", version = "0.2.20")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+ use_repo(gcc, "gcc_toolchains")
 @@ -20,7 +20,7 @@ use_repo(apt, "pi_deps")
  http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
  http_archive(
@@ -41,10 +50,10 @@ index 8a9ab7836ef74d291865f45e07b6aa67cf3826fb..1ea32c4b4162741255f35458b4f3bec2
  Bazel C/C++ rules and explicit protobuf/gRPC generation. The SONiC entry enables
  proto, CLI and the C++ frontend. BMV2, internal RPC and sysrepo stay disabled.
 diff --git a/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel b/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel
-index 0d95e4f1afb1285403b9b2150a74b287a161374a..61730f7202298b7897652703db93869c89514a86 100644
+index 0d95e4f1afb1285403b9b2150a74b287a161374a..93077da9b7b985bf0950fe7c78f3dc536881aafb 100644
 --- a/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel
 +++ b/modules/p4lang-pi/0.1.3.sonic.8/overlay/MODULE.bazel
-@@ -1,8 +1,8 @@
+@@ -1,15 +1,15 @@
  # AUTO-GENERATED. DO NOT EDIT MANUALLY.
  # Source: ../MODULE.bazel
 -# Generator: python3 ci/registry_ci.py sync-module --module p4lang-pi --version 0.1.3.sonic.7
@@ -55,6 +64,15 @@ index 0d95e4f1afb1285403b9b2150a74b287a161374a..61730f7202298b7897652703db93869c
  
  bazel_dep(name = "platforms", version = "1.1.0")
  bazel_dep(name = "bazel_skylib", version = "1.9.0")
+ bazel_dep(name = "rules_cc", version = "0.2.20")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+ use_repo(gcc, "gcc_toolchains")
 @@ -24,7 +24,7 @@ use_repo(apt, "pi_deps")
  http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
  http_archive(
@@ -64,8 +82,21 @@ index 0d95e4f1afb1285403b9b2150a74b287a161374a..61730f7202298b7897652703db93869c
      sha256 = "ba9af65a28fd1bbad2b928b681d8b5ea10076611c0e2e0dee1ba855f1216723c",
      patch_args = ["-p1"],
      patches = [
+diff --git a/modules/p4lang-pi/0.1.3.sonic.8/presubmit.json b/modules/p4lang-pi/0.1.3.sonic.8/presubmit.json
+index a5103313ee870ea479683cd04897af4a3057c4bc..68403545a12c2f4136d2a86a0085f846452753be 100644
+--- a/modules/p4lang-pi/0.1.3.sonic.8/presubmit.json
++++ b/modules/p4lang-pi/0.1.3.sonic.8/presubmit.json
+@@ -6,7 +6,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     },
+     {
 diff --git a/modules/p4lang-pi/0.1.3.sonic.8/source.json b/modules/p4lang-pi/0.1.3.sonic.8/source.json
-index c5ee3aec72c53a01e1b24db0fcb8142ddf688895..5800ad3674a6358611b54a009ea829736d7e6f93 100644
+index c5ee3aec72c53a01e1b24db0fcb8142ddf688895..33f5ad6f09f82538546836ddfe17fccb7a8ba7d6 100644
 --- a/modules/p4lang-pi/0.1.3.sonic.8/source.json
 +++ b/modules/p4lang-pi/0.1.3.sonic.8/source.json
 @@ -1,5 +1,5 @@
@@ -80,7 +111,7 @@ index c5ee3aec72c53a01e1b24db0fcb8142ddf688895..5800ad3674a6358611b54a009ea82973
      ".bazelversion": "sha256-vlEH0zbCxnyjNmGd+GJItoepKbYme0QCEAZsUVzqBjo=",
      "BUILD.bazel": "sha256-QGJxvhg0uQffsHxHLQmH08ZPIP+gSQc7MSU0+Gtou28=",
 -    "MODULE.bazel": "sha256-j5T7T3PtXO6qvUC5QfuaVGG5O69RtUaFlwAqAeQzrY4=",
-+    "MODULE.bazel": "sha256-SUpxHOqEHk4iO3j0e3qplA9syH8/9EymAQY+ylIBRog=",
++    "MODULE.bazel": "sha256-3QeEuCrtyWSM92ICAsMbToeSjVB7i0m+z58JLJJuVy4=",
      "bazel/0002-use-boost-1.83.patch": "sha256-IQ5pU6p80HUUeCbX9Fdn2tPQQV8LX82p1HcxKMb9oFA=",
      "bazel/0003-remove-protobuf-from-debian-dependency.patch": "sha256-tGtCqm7Yl26pdBMuq9MdUp4057SPIdE9Iw4DBiTZ2Eg=",
      "bazel/0004-remove-init-file.patch": "sha256-t1+cneJf4rm4Y/eiyjFd658TfIbms48i2k4ZL965vnc=",

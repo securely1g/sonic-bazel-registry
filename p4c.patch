@@ -1,12 +1,12 @@
 Registry release comparison: p4c 1.2.4.2.sonic.7 -> 1.2.4.2.sonic.8
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: 6948f37f37e89ae3ea0bcaf3c5855f287623ffd5
+Candidate: dd7dac2c557a06c80a030a5be0c9eb6953d1aaae
 Start from the base with modules/p4c/1.2.4.2.sonic.8 absent.
 cp -a modules/p4c/1.2.4.2.sonic.7 modules/p4c/1.2.4.2.sonic.8
 git apply --check p4c.patch && git apply p4c.patch
 
 diff --git a/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel b/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel
-index 5b4d088be174feac56e8542ae33d269542bf6d7b..00af1b3d306110f74049be427e265a0717a16340 100644
+index 5b4d088be174feac56e8542ae33d269542bf6d7b..20602c1e1073fe5ec54a35850e56bb7bb02b39dc 100644
 --- a/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel
 +++ b/modules/p4c/1.2.4.2.sonic.8/MODULE.bazel
 @@ -1,6 +1,6 @@
@@ -17,6 +17,17 @@ index 5b4d088be174feac56e8542ae33d269542bf6d7b..00af1b3d306110f74049be427e265a07
  )
  
  bazel_dep(name = "bazel_skylib", version = "1.8.2")
+@@ -8,8 +8,8 @@ bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "protobuf-legacy", version = "3.21.12.sonic.4", repo_name = "protobuf_legacy")
+ bazel_dep(name = "rules_cc", version = "0.2.16")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+ use_repo(gcc, "gcc-14.2.0-linux-target-aarch64-host-aarch64", "gcc-14.2.0-linux-target-x86_64-host-x86_64", "gcc_toolchains")
 diff --git a/modules/p4c/1.2.4.2.sonic.8/README.md b/modules/p4c/1.2.4.2.sonic.8/README.md
 index 45ca2fcfc06e291f38e28b74d16451a7be4e7101..ded8df1f3d7a200d4ff88ec1bea6405e00ef7718 100644
 --- a/modules/p4c/1.2.4.2.sonic.8/README.md
@@ -30,7 +41,7 @@ index 45ca2fcfc06e291f38e28b74d16451a7be4e7101..ded8df1f3d7a200d4ff88ec1bea6405e
  
  The original backend configuration and installed programs remain: eight compiler programs on both architectures, plus the original installed p4testgen on AMD64. Published interfaces are `p4lang-p4c.runtime`, matching `p4lang-p4c.runtime.debug_symbols`, producer `p4lang-p4c.runtime_metadata`, the existing BMv2 build tool `p4c_bm2_ss` (aliased as `p4c_bmv2`), the graph build tool `p4c_graphs`, `//p4include` (`//:p4include`) and `//p4include:v1model.p4`, and `//bazel:p4_library.bzl` (`p4_library`, `p4_graphs`). Legacy package aliases remain available.
 diff --git a/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel b/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel
-index 6c53276733a898992f77e7393555b98d036af867..513fe43304d4cb84c6d5b4a7b313c79f14cdd182 100644
+index 6c53276733a898992f77e7393555b98d036af867..d80123ad68e17ea736316ab5ec76e805ef6aca44 100644
 --- a/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel
 +++ b/modules/p4c/1.2.4.2.sonic.8/overlay/MODULE.bazel
 @@ -1,10 +1,10 @@
@@ -46,6 +57,17 @@ index 6c53276733a898992f77e7393555b98d036af867..513fe43304d4cb84c6d5b4a7b313c79f
  )
  
  bazel_dep(name = "bazel_skylib", version = "1.8.2")
+@@ -12,8 +12,8 @@ bazel_dep(name = "platforms", version = "1.0.0")
+ bazel_dep(name = "protobuf-legacy", version = "3.21.12.sonic.4", repo_name = "protobuf_legacy")
+ bazel_dep(name = "rules_cc", version = "0.2.16")
+ bazel_dep(name = "rules_python", version = "1.9.0.sonic.2")
+-bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.26")
+-bazel_dep(name = "sonic-build-infra", version = "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de", repo_name = "sonic_build_infra")
++bazel_dep(name = "rules_distroless", version = "0.9.4.sonic.27")
++bazel_dep(name = "sonic-build-infra", version = "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108", repo_name = "sonic_build_infra")
+ 
+ gcc = use_extension("@sonic_build_infra//toolchains/gcc:extensions.bzl", "gcc")
+ use_repo(gcc, "gcc-14.2.0-linux-target-aarch64-host-aarch64", "gcc-14.2.0-linux-target-x86_64-host-x86_64", "gcc_toolchains")
 diff --git a/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl b/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl
 index 37adc11ecf0432afe396dad1a6288ea1921e9082..2a07f288412dad0e4a09dba8eeb8babce452616f 100644
 --- a/modules/p4c/1.2.4.2.sonic.8/overlay/bazel/source.bzl
@@ -68,8 +90,21 @@ index 37adc11ecf0432afe396dad1a6288ea1921e9082..2a07f288412dad0e4a09dba8eeb8babc
          sha256 = "2a39bf04c8d084724014b71cdeb3b91dbe7a32bf1bd6cd499e5e132aa3e4cb40",
          type = "tar.xz",
      )
+diff --git a/modules/p4c/1.2.4.2.sonic.8/presubmit.json b/modules/p4c/1.2.4.2.sonic.8/presubmit.json
+index 57b3e181b468f27a21c4197d570a8e78b490dd63..2205b5d638ce81c42f21675bbb28d03718521015 100644
+--- a/modules/p4c/1.2.4.2.sonic.8/presubmit.json
++++ b/modules/p4c/1.2.4.2.sonic.8/presubmit.json
+@@ -6,7 +6,7 @@
+   "consumer_deps": [
+     {
+       "name": "sonic-build-infra",
+-      "version": "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++      "version": "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",
+       "repo_name": "sonic_build_infra"
+     },
+     {
 diff --git a/modules/p4c/1.2.4.2.sonic.8/source.json b/modules/p4c/1.2.4.2.sonic.8/source.json
-index efe0cb8a6974186bb3d4bae05896b56c86759ca1..7fc5f9968203a7c884edad24151c12c05e019f89 100644
+index efe0cb8a6974186bb3d4bae05896b56c86759ca1..ee2d4a968199a6d4d04a52572b07b637b5a83ffd 100644
 --- a/modules/p4c/1.2.4.2.sonic.8/source.json
 +++ b/modules/p4c/1.2.4.2.sonic.8/source.json
 @@ -1,9 +1,9 @@
@@ -80,7 +115,7 @@ index efe0cb8a6974186bb3d4bae05896b56c86759ca1..7fc5f9968203a7c884edad24151c12c0
    "overlay": {
      "BUILD.bazel": "sha256-eM64Tj7QWwZPLQ+BBmKsJrwngnBoJ3P8v7WH/vqDNrs=",
 -    "MODULE.bazel": "sha256-eU7JOM1qarWUF80LfIVSvaV76sbjw4Brpw806kgDei0=",
-+    "MODULE.bazel": "sha256-uNuTJIvtcQdSl4i4y86afx/3VuLiqYw8WhZLSCxRdGQ=",
++    "MODULE.bazel": "sha256-DlAGaJkq8PpD1xz3FirmFOj4dQMuvxASGfQJoYpUob0=",
      "bazel/0001-use-boost-1.83.patch": "sha256-S7mHEysJW4XvI+uW2xzQ7A/hz1iN1H+4+zvILwyOG3s=",
      "bazel/0002-fix-build-for-boost-1.83.patch": "sha256-lIir3S1os2V47iAljZNqEOp0TSG18yiDsBmDDQu9obM=",
      "bazel/0003-update-thrift-dependency.patch": "sha256-o1tKrVH4aQhq42whdit69M4IZNUpCRiEAlToyqsMmAQ=",
