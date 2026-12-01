@@ -33,13 +33,19 @@ class InstallationTest(unittest.TestCase):
             members = {member.name.removeprefix("./"): member for member in archive}
             shell = Elf(archive.extractfile(members["usr/bin/bash"]).read())
             self.assertEqual(shell.machine, MACHINE)
-            # ARM's original long-double conversion uses GCC's quad runtime;
-            # the fixed ARM libtinfo and glibc linker script require its loader.
             needed = {"libc.so.6", "libtinfo.so.6"}
+            shell_needed = set(shell.needed)
             if ARCHITECTURE == "arm64":
-                needed |= {"libgcc_s.so.1", "ld-linux-aarch64.so.1"}
-                self.assertIn("libgcc-s1", fields["Pre-Depends"])
-            self.assertEqual(set(shell.needed), needed)
+                needed.add("ld-linux-aarch64.so.1")
+                # ARM toolchains can link long-double helpers statically or from libgcc_s.
+                shell_needed.discard("libgcc_s.so.1")
+            self.assertEqual(shell_needed, needed)
+            clear_console = Elf(archive.extractfile(members["usr/bin/clear_console"]).read())
+            pre_depends = {dep.split()[0] for dep in fields["Pre-Depends"].split(",")}
+            self.assertEqual(
+                "libgcc-s1" in pre_depends,
+                "libgcc_s.so.1" in shell.needed or "libgcc_s.so.1" in clear_console.needed,
+            )
             self.assertTrue({"load_plugins", "free_plugins", "invoke_plugin_on_shell_execve"} <= shell.exports)
             self.assertIsNone(shell.soname)
             dynamic = shell.by_name[".dynamic"]
