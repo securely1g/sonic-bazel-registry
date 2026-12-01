@@ -122,6 +122,9 @@ def run(output: Path, command: list[str], module: str | None = None,
     jobs = {"p4c": 3, "sonic-dash": 3}.get(module)
     if module == "sonic-swss":
         jobs = 1 if architecture == "arm64" else 2
+    if module == "p4lang-pi" and architecture == "arm64":
+        # Cross-compiling the PI protobuf tests exhausted the 6 GiB runner at six concurrent actions.
+        jobs = 2
     if jobs is not None:
         arguments.append(f"--bazel-build-arg=--jobs={jobs}")
         receipt["bazel_jobs"] = jobs
