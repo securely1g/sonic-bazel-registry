@@ -4,7 +4,7 @@
   "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/bash",
   "overlay": {
     "BUILD.bazel": "sha256-kmBCQyKWitwzolnEYF2nJPjhV2OC5QekmoE9cEwdNHQ=",
-    "MODULE.bazel": "sha256-2JIyiU4YsA+0GVddPOeGUEXjA5CO0yjb/QXjt/UKKrM=",
+    "MODULE.bazel": "sha256-uEQL7cdSh/nXLQ3crZdiufsVx2yTsl5p7KMnP8OExRY=",
     "cli_test.py": "sha256-vj20vOwL/gp1EL15QG9KbKSjkEkIORnFCn7m4ZlxnCI=",
     "config.h.tpl": "sha256-0N5EC0yt5/i/+pe5edxAl1SkPqzGu4i0s6Hm8bT4wWw=",
     "debian.BUILD.bazel": "sha256-C8j6bSyRMcrroGofj5BpijQSZuDgdpoKxMJNV1RL3TU=",
