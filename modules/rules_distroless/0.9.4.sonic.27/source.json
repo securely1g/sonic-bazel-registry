@@ -67,7 +67,8 @@
         "0061-module-version-25.patch": "sha256-8xPkXq8HAgIs1Ag1Skk+4fscXwWhyg0mU2kOHVW2mgY=",
         "0062-share-debian-archives-and-pkgconfig-work.patch": "sha256-jBvE4F96C/i9hVyW211L259q2KgWCyaKdBEJjyfPFrA=",
         "0063-expand-foreign-header-directories.patch": "sha256-2gwU+KdK70LFKfvV6gSPOlTP0MPH+o539MmhQFaRGv0=",
-        "0064-module-version-26.patch": "sha256-+sArJgU5gK5lhkNSD/j+6OFPUkqZXFl9V+luqtcDJ0g="
+        "0064-module-version-26.patch": "sha256-+sArJgU5gK5lhkNSD/j+6OFPUkqZXFl9V+luqtcDJ0g=",
+        "0065-fetch-native-tools-lock-from-sonic-net.patch": "sha256-LVeIqzsDwKVHUzUke0Pkgy1MEeH1JHWI7SlpcwVNLMk="
     },
     "patch_strip": 1,
     "overlay": {

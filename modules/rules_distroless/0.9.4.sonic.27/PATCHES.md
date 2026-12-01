@@ -1,3 +1,11 @@
+# Native APT tool lock from SONiC in 0.9.4.sonic.27
+
+Patch `0065-fetch-native-tools-lock-from-sonic-net.patch` changes the URL for
+the `file` and `readelf` bootstrap lock used by the native package catalog.
+Both repository rules now read the [official lock](https://github.com/sonic-net/sonic-build-infra/blob/08e0956f80574b27a9b68e72fe855cc0089058e5/apt/apt.lock.json)
+from the same commit. The SHA-256 remains
+`10c93aded0d9123c052a8e02c40264e8138da881122136affdf4db0d6647ad31`.
+
 # Cross-package header directory aliases in 0.9.4.sonic.26
 
 This candidate retains the complete published .25 source and patch stack.
