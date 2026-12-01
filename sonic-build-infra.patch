@@ -1,10 +1,97 @@
 Registry release comparison: sonic-build-infra 0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de -> 0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108
 Base: 2d897e0a1317f24836f9a11ad8416ec3716c16da
-Candidate: 1bc87c83c6bc6931d308b657890d5a56ae1c3bc7
+Candidate: cb246f13b7cdab4dae0217a909e641d6bd9a1a44
 Start from the base with modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108 absent.
 cp -a modules/sonic-build-infra/0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108
 git apply --check sonic-build-infra.patch && git apply sonic-build-infra.patch
 
+diff --git a/ci/cross_toolchain.py b/ci/cross_toolchain.py
+index d2e4d723b67b795be252ddb87169ada50d821cbb..adb3df73573646f68055bcb86dc8e364862089fb 100644
+--- a/ci/cross_toolchain.py
++++ b/ci/cross_toolchain.py
+@@ -49,6 +49,7 @@ VERIFIED_SONIC_CROSS_VERSIONS = {
+     "0.0.42-45b500f6e821df5ebe981abdbb82797ed3abd4fd",  # merged Infra #132
+     "0.0.44-35726399908a3beb947174e9359f902077928289",  # merged Infra #134
+     "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",  # merged Infra #136; cross CI and ARM64 libbpf verified
++    "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108",  # same published cross compiler and platforms as 0.0.45
+ }
+ 
+ 
+@@ -288,7 +289,8 @@ def published_distribution(target: str, version: str | None) -> str | None:
+     # Net-SNMP uses GCC 12 and its published Bookworm sysroot for the target ABI.
+     if version in {"0.0.25-34de7330abc72229dfc8dab88dec71b89c52aa88",
+                    "0.0.44-35726399908a3beb947174e9359f902077928289",
+-                   "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de"} and target in {
++                   "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++                   "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108"} and target in {
+         "@sonic_build_infra//platforms:aarch64_bookworm",
+         "@sonic-build-infra//platforms:aarch64_bookworm",
+     }:
+diff --git a/ci/registry_ci.py b/ci/registry_ci.py
+index 7546d468ffeb6ca77971afe554fda43c837f94c7..49db6f92165f8dd81c54eadd7db09dd334cc3969 100644
+--- a/ci/registry_ci.py
++++ b/ci/registry_ci.py
+@@ -1875,9 +1875,9 @@ def cross_test_timeout_flags(module: str, version: str, cross_compile: bool, fla
+     """Supply emulation budgets for short, moderate, long and eternal tests."""
+     if not cross_compile or any(flag == "--test_timeout" or flag.startswith("--test_timeout=") for flag in flags):
+         return []
+-    # BMv2 inspects runtime/debug archives and Sairedis runs two sequential
+-    # saiasiccmp comparisons under QEMU; both exceed the 900-second budget.
+-    moderate_seconds = 2700 if module in {"p4lang-bmv2", "sonic-sairedis"} else 900
++    # BMv2 archive inspection, build-infra runtime packaging and kernel tools,
++    # and Sairedis comparisons can exceed 900 seconds under QEMU.
++    moderate_seconds = 2700 if module in {"p4lang-bmv2", "sonic-build-infra", "sonic-sairedis"} else 900
+     # The FIPS package test runs the complete SymCrypt unittest under QEMU.
+     long_seconds = 5400 if (module == "sonic-fips" and version in FIPS_CROSS_VERSIONS) else 2700
+     return [f"--test_timeout=180,{moderate_seconds},{long_seconds},7200"]
+diff --git a/ci/tests/test_cross_toolchain.py b/ci/tests/test_cross_toolchain.py
+index b245ff54d00b97ba037251d15ffb3a54eea3a326..6795ceb9709ddeee20714b72bff7b09751091574 100644
+--- a/ci/tests/test_cross_toolchain.py
++++ b/ci/tests/test_cross_toolchain.py
+@@ -119,7 +119,8 @@ class CrossToolchainTest(unittest.TestCase):
+         execution = "@sonic_build_infra//platforms:x86_64_bookworm"
+         versions = ("0.0.25-34de7330abc72229dfc8dab88dec71b89c52aa88",
+                     "0.0.44-35726399908a3beb947174e9359f902077928289",
+-                    "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de")
++                    "0.0.45-77ef625a4ddafc8cdc15f3cc6aee31eabac8a5de",
++                    "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108")
+         for version in versions:
+             with self.subTest(version=version):
+                 result, consumer, _, provider = self.prepare_case(
+diff --git a/ci/tests/test_registry_ci.py b/ci/tests/test_registry_ci.py
+index b90c3b2f2e3f58ce5b9b159ede5631bce05101a4..4326821bdf202d733c314f758776e5ea66e26139 100644
+--- a/ci/tests/test_registry_ci.py
++++ b/ci/tests/test_registry_ci.py
+@@ -2285,17 +2285,19 @@ class Arm64RoutingTests(FixtureTestCase):
+             with self.subTest(module=module, cross=cross, flags=flags):
+                 self.assertEqual(registry_ci.cross_test_timeout_flags(module, "1.15.0.sonic.5", cross, flags), expected)
+ 
+-    def test_sairedis_cross_comparisons_get_the_existing_long_qemu_budget(self):
+-        for cross, flags, expected in (
+-            (True, [], ["--test_timeout=180,2700,2700,7200"]),
+-            (False, [], []),
+-            (True, ["--test_timeout=42"], []),
+-            (True, ["--test_timeout", "42"], []),
++    def test_cross_comparisons_and_runtime_packaging_get_a_longer_qemu_budget(self):
++        for module, version in (
++            ("sonic-sairedis", "0.0.5-6b9b254c0d083f3c75e20c61e88e083a7acf0a67"),
++            ("sonic-build-infra", "0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108"),
+         ):
+-            with self.subTest(cross=cross, flags=flags):
+-                self.assertEqual(registry_ci.cross_test_timeout_flags(
+-                    "sonic-sairedis", "0.0.5-6b9b254c0d083f3c75e20c61e88e083a7acf0a67",
+-                    cross, flags), expected)
++            for cross, flags, expected in (
++                (True, [], ["--test_timeout=180,2700,2700,7200"]),
++                (False, [], []),
++                (True, ["--test_timeout=42"], []),
++                (True, ["--test_timeout", "42"], []),
++            ):
++                with self.subTest(module=module, cross=cross, flags=flags):
++                    self.assertEqual(registry_ci.cross_test_timeout_flags(module, version, cross, flags), expected)
+ 
+     def test_changed_published_source_is_still_rejected(self):
+         self.arm_entry("alpha", "1.0.0")
 diff --git a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel b/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel
 index a39ed30026ed9f5e7236f4d22b0c2c72e16d2796..69cc153aa371316c259f09aca97e72432e6b6230 100644
 --- a/modules/sonic-build-infra/0.0.46-be56281eb6c0a868f663ca0167e12c95d014e108/MODULE.bazel
