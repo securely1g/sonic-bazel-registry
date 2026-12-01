@@ -11,7 +11,8 @@
     "github:p4lang/p4c"
   ],
   "versions": [
-    "1.2.4.2.sonic.7"
+    "1.2.4.2.sonic.7",
+    "1.2.4.2.sonic.8"
   ],
   "yanked_versions": {}
 }
