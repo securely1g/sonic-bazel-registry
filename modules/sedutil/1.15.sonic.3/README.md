@@ -1,6 +1,6 @@
-## Dependency refresh for `1.15.sonic.2`
+# sedutil 1.15.sonic.3
 
-This candidate retains the `1.15.sonic.1` source and existing patches. Its module dependencies select the newest non-yanked versions published at `3d1cc5e8dfd553d2acbe4198e504a245e6bdbddf`. Versions introduced by this refresh are not dependency targets of the same refresh.
+This version uses the [src/sedutil packaging files](https://github.com/sonic-net/sonic-buildimage/tree/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/sedutil) from the merged SONiC buildimage revision. The packaging tree matches 1.15.sonic.2 at Git tree `d8d6139831bb4e47826f62186242336442dc3f74`.
 
 # sedutil for SONiC AMD64
 

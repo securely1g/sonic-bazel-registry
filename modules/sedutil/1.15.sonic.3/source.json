@@ -1,10 +1,10 @@
 {
-  "url": "https://codeload.github.com/securely1g/sonic-buildimage/tar.gz/40ab930912c5586e245b8c34e770be9729b2e4b0",
-  "integrity": "sha256-RJqwpq5XC4hpJUH7nWzJJt+iEnZVOczLbPtJlMbXFEg=",
-  "strip_prefix": "sonic-buildimage-40ab930912c5586e245b8c34e770be9729b2e4b0/src/sedutil",
+  "url": "https://codeload.github.com/sonic-net/sonic-buildimage/tar.gz/92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7",
+  "integrity": "sha256-1WjELhj/cfwdvPhossOlbHSI6crse7QwHuQK9QHguVU=",
+  "strip_prefix": "sonic-buildimage-92b9d5b55f0d0f93a0dbb441eb48d67f6f4cb9f7/src/sedutil",
   "overlay": {
     "BUILD.bazel": "sha256-DU1tYXFGg4SqpqI2EB2C3izkZR1xsZpfC32QpZUAyqw=",
-    "MODULE.bazel": "sha256-4wlnyuzNk+e6ukLzikMbLP10RpxUZGkpmEBCdhhEuEo=",
+    "MODULE.bazel": "sha256-CjjGB3wvn9Ir4vNgNgKX80zyFc3JJXTOFHYhaZNFrkM=",
     "control": "sha256-0WDzp/tewKsDlR+dc+FOUwYi1MNQmB0GdOaozvy9WpQ=",
     "installation_test.py": "sha256-8XI2GyALJ3Mb1+CCFeOOJdpbCKSQlb7YbivachXpAhI="
   },
